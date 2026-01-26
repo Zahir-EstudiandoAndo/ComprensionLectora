@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EstudiandoAndo | V.05.3 Scroll Fix</title>
+    <title>EstudiandoAndo | V.05.4 Results Fix</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&family=Charter:wght@400;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
             -webkit-font-smoothing: antialiased; 
             height: 100vh;
             height: 100dvh; 
-            overflow: hidden; /* Prevent body scroll, handle inside containers */
+            overflow: hidden; 
         }
         
         .text-huge { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; }
@@ -70,7 +70,7 @@
                 <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-lg group-hover:bg-gray-800 transition-colors">EA</div>
                 <div class="flex flex-col justify-center">
                     <span class="font-bold text-xs tracking-tight leading-none">ESTUDIANDO ANDO</span>
-                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">SCROLL FIX V.05.3</span>
+                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">V.05.4 RESULTADOS</span>
                 </div>
             </div>
             
@@ -98,13 +98,13 @@
                         <div class="max-w-3xl">
                             <div class="inline-flex items-center gap-2 border border-white/20 px-3 py-1 rounded-full mb-8 bg-white/5 backdrop-blur-md">
                                 <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                                <span class="text-mono-sm tracking-widest text-white/80">SCROLL REPARADO V.05.3</span>
+                                <span class="text-mono-sm tracking-widest text-white/80">SISTEMA ACTUALIZADO V.05.4</span>
                             </div>
                             <h1 class="text-huge font-bold mb-6 text-white leading-none">
-                                FLUIDEZ<br>TOTAL.
+                                PRECISIÓN<br>VISUAL.
                             </h1>
                             <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-2xl">
-                                Hemos rediseñado el motor de desplazamiento para garantizar que cada pregunta sea completamente legible en cualquier dispositivo.
+                                Retroalimentación optimizada para una lectura clara en cualquier pantalla.
                             </p>
                         </div>
                         <div class="hidden md:block text-right">
@@ -148,7 +148,7 @@
                 <footer class="mt-20 py-12 border-t border-gray-200 text-center">
                     <p class="text-mono-sm text-gray-400">
                         PÁGINA DESARROLLADA POR ESTUDIANDO ANDO SITIO DE APOYO AL ESTUDIANTE 2026<br>
-                        VERSIÓN DE SISTEMA V.05.3 (SCROLL FIX)
+                        VERSIÓN DE SISTEMA V.05.4
                     </p>
                 </footer>
             </div>
@@ -188,8 +188,6 @@
                     <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
                 </div>
                 
-                <!-- FIX: min-h-0 added to parent, flex-grow, and overflow-y-auto ensures this div takes available space and scrolls internally -->
-                <!-- Added large pb-32 to ensure bottom content isn't hidden -->
                 <div class="flex-grow overflow-y-auto custom-scroll p-6 md:p-16 relative">
                     <div class="max-w-xl mx-auto flex flex-col justify-start pt-4 pb-32">
                         <div class="flex items-center justify-between border-b border-black mb-8 pb-2">
@@ -205,7 +203,7 @@
                     </div>
                 </div>
 
-                <!-- Navigation Minimalista (Fixed Height) -->
+                <!-- Navigation Minimalista -->
                 <div class="p-4 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 h-20">
                     <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2 px-4 py-2">
                         ← ANTERIOR
@@ -219,41 +217,51 @@
             </div>
         </div>
 
-        <!-- RESULTS VIEW -->
+        <!-- RESULTS VIEW (OPTIMIZED FOR MOBILE) -->
         <div id="results-view" class="hidden h-full overflow-y-auto custom-scroll bg-off-paper fade-in w-full">
             <div class="max-w-5xl mx-auto p-4 md:p-16">
                 <!-- Main Card -->
                 <div class="bg-white border border-gray-200 shadow-sm mb-8">
                     <!-- Header Results -->
-                    <div class="p-8 md:p-12 border-b border-gray-200">
+                    <div class="p-6 md:p-12 border-b border-gray-200">
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8">
                             <div>
-                                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-2">INFORME FINAL</h2>
-                                <p class="text-mono-sm text-gray-500">ESTUDIANDO ANDO V.05 // DIAGNÓSTICO PROFUNDO</p>
+                                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-2">INFORME</h2>
+                                <p class="text-mono-sm text-gray-500">ESTUDIANDO ANDO V.05 // DIAGNÓSTICO</p>
                             </div>
-                            <div class="mt-4 md:mt-0 text-right">
-                                <div class="text-6xl md:text-7xl font-bold tabular-nums tracking-tighter" id="score-percent">0%</div>
-                                <div class="text-mono-sm mt-2 font-bold bg-black text-white inline-block px-2 py-1">PUNTAJE GLOBAL</div>
+                            <div class="mt-6 md:mt-0 text-right w-full md:w-auto flex justify-between md:block items-end border-t md:border-0 border-gray-100 pt-4 md:pt-0">
+                                <div class="text-mono-sm text-gray-400 md:hidden">CALIFICACIÓN</div>
+                                <div>
+                                    <div class="text-6xl md:text-7xl font-bold tabular-nums tracking-tighter leading-none" id="score-percent">0%</div>
+                                    <div class="text-mono-sm mt-2 font-bold bg-black text-white inline-block px-2 py-1 hidden md:inline-block">PUNTAJE GLOBAL</div>
+                                </div>
                             </div>
                         </div>
                         
-                        <div class="flex flex-col md:flex-row gap-12 items-center justify-center pt-8">
-                            <div class="chart-wrapper w-48 h-48 flex-none">
+                        <!-- Chart Section Stacked on Mobile -->
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center pt-4 md:pt-8">
+                            <div class="chart-wrapper w-40 h-40 md:w-48 md:h-48 flex-none">
                                 <canvas id="resultsChart"></canvas>
                             </div>
-                            <div class="flex-grow max-w-xl">
+                            <div class="flex-grow w-full">
                                 <div class="text-mono-sm text-gray-400 mb-2">/ ANÁLISIS DE RENDIMIENTO</div>
-                                <p class="text-lg font-medium leading-relaxed mb-4" id="score-feedback"></p>
-                                <div class="flex gap-4 text-sm text-gray-600 border-t border-gray-100 pt-4">
-                                    <span>⏱ Tiempo Total: <span id="res-time" class="font-bold text-black">00:00</span></span>
-                                    <span>⚡ Promedio: <span id="res-pace" class="font-bold text-black">0s/preg</span></span>
+                                <p class="text-lg font-medium leading-relaxed mb-6 text-center md:text-left" id="score-feedback"></p>
+                                <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 border-t border-gray-100 pt-4">
+                                    <div class="text-center md:text-left">
+                                        <span class="block text-mono-sm text-gray-400">TIEMPO TOTAL</span>
+                                        <span id="res-time" class="font-bold text-black text-lg">00:00</span>
+                                    </div>
+                                    <div class="text-center md:text-left">
+                                        <span class="block text-mono-sm text-gray-400">VELOCIDAD</span>
+                                        <span id="res-pace" class="font-bold text-black text-lg">0s/preg</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Performance by Area -->
-                    <div class="p-8 md:p-12 bg-gray-50 border-b border-gray-200">
+                    <div class="p-6 md:p-12 bg-gray-50 border-b border-gray-200">
                         <h3 class="text-mono-sm font-bold text-black mb-6">DESEMPEÑO POR ÁREA</h3>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="category-stats">
                             <!-- Injected by JS -->
@@ -261,7 +269,7 @@
                     </div>
 
                     <!-- Recommendations -->
-                    <div class="p-8 md:p-12 bg-white">
+                    <div class="p-6 md:p-12 bg-white">
                         <h3 class="text-mono-sm font-bold text-black mb-4">ESTRATEGIA DE MEJORA</h3>
                         <div id="recommendation-box" class="p-6 border-l-4 border-black bg-gray-50">
                             <!-- Injected by JS -->
@@ -269,9 +277,9 @@
                     </div>
                 </div>
 
-                <div class="mb-24">
-                    <h3 class="text-mono-sm font-bold mb-8 border-b border-black pb-4">REVISIÓN TÉCNICA</h3>
-                    <div id="review-list" class="space-y-px bg-gray-200 border border-gray-200">
+                <div class="mb-32">
+                    <h3 class="text-mono-sm font-bold mb-6 border-b border-black pb-4">REVISIÓN TÉCNICA</h3>
+                    <div id="review-list" class="space-y-4 md:space-y-px md:bg-gray-200 md:border md:border-gray-200">
                         <!-- Review Items -->
                     </div>
                 </div>
@@ -290,62 +298,17 @@
         // --- BASE DE DATOS (NIVEL AVANZADO / HARD MODE) ---
         const db = {
             exams: [
-                {
-                    id: 'exam_basic',
-                    title: 'ANÁLISIS FUNDAMENTAL',
-                    desc: 'Evaluación de vocabulario contextual y comprensión literal compleja.',
-                    time: '45 MIN',
-                    questions: 20,
-                    idx: '01'
-                },
-                {
-                    id: 'exam_inter',
-                    title: 'INFERENCIA CRÍTICA',
-                    desc: 'Deducción de intenciones, tono e ideas implícitas.',
-                    time: '40 MIN',
-                    questions: 20,
-                    idx: '02'
-                },
-                {
-                    id: 'exam_adv',
-                    title: 'SIMULACRO MAESTRO',
-                    desc: 'Nivel EXANI-II Superior. Textos densos y reactivos de síntesis.',
-                    time: '35 MIN',
-                    questions: 20,
-                    idx: '03'
-                }
+                { id: 'exam_basic', title: 'ANÁLISIS FUNDAMENTAL', desc: 'Evaluación de vocabulario contextual y comprensión literal compleja.', time: '45 MIN', questions: 20, idx: '01' },
+                { id: 'exam_inter', title: 'INFERENCIA CRÍTICA', desc: 'Deducción de intenciones, tono e ideas implícitas.', time: '40 MIN', questions: 20, idx: '02' },
+                { id: 'exam_adv', title: 'SIMULACRO MAESTRO', desc: 'Nivel EXANI-II Superior. Textos densos y reactivos de síntesis.', time: '35 MIN', questions: 20, idx: '03' }
             ],
             readings: {
-                'r_neurop': {
-                    title: 'Neuroplasticidad',
-                    type: 'CIENCIA',
-                    content: `<p>Durante décadas, el dogma central de la neurología sostenía que el cerebro adulto era una estructura estática, incapaz de generar nuevas neuronas o modificar sus conexiones de manera significativa. Sin embargo, investigaciones recientes han derribado este mito, introduciendo el concepto de neuroplasticidad.</p><p>La neuroplasticidad se define como la capacidad del sistema nervioso para cambiar su estructura y su funcionamiento a lo largo de la vida, como reacción a la diversidad del entorno. Este proceso permite a las neuronas regenerarse tanto anatómica como funcionalmente y formar nuevas conexiones sinápticas. La plasticidad cerebral es la propiedad que emerge de la naturaleza y el funcionamiento de las neuronas cuando estas establecen comunicación, y que modula la percepción de los estímulos con el medio, tanto los que entran como los que salen.</p><p>Este descubrimiento tiene implicaciones profundas para la educación y la rehabilitación. Significa que el aprendizaje no es meramente la acumulación de datos, sino un proceso biológico que remodela físicamente el órgano del pensamiento. Así, habilidades perdidas por lesiones pueden ser, en ocasiones, recuperadas entrenando otras áreas del cerebro para que asuman nuevas funciones.</p>`
-                },
-                'r_darkmatter': {
-                    title: 'Materia Oscura',
-                    type: 'ASTRONOMÍA',
-                    content: `<p>Al observar la rotación de las galaxias, los astrónomos se toparon con un problema aritmético fundamental: no había suficiente materia visible para mantener las estrellas en sus órbitas. Según las leyes de Newton, las estrellas en los bordes de las galaxias deberían salir despedidas al espacio. Sin embargo, permanecen unidas.</p><p>Para explicar esta discrepancia, se postuló la existencia de la "materia oscura", una sustancia hipotética que no emite ni refleja luz, pero que ejerce atracción gravitatoria. Se estima que constituye aproximadamente el 85% de la materia del universo. A diferencia de la materia ordinaria (bariones), la materia oscura no interactúa con la fuerza electromagnética, lo que la hace invisible a nuestros telescopios.</p><p>Su detección es, por tanto, indirecta. Sabemos que está ahí por sus efectos gravitacionales sobre la materia visible, la radiación y la estructura a gran escala del universo. Resolver este misterio no solo completaría nuestro modelo del cosmos, sino que podría redefinir nuestra comprensión de la física fundamental.</p>`
-                },
-                'r_rulfo': {
-                    title: 'Ecos del Llano',
-                    type: 'LITERATURA',
-                    content: `<p>Vine a este pueblo porque me dijeron que acá vivía mi padre, un tal Pedro Páramo. Mi madre me lo dijo. Y yo le prometí que vendría a verlo en cuanto ella muriera. Le apreté sus manos en señal de que lo haría; pues ella estaba por morirse y yo en un plan de prometerlo todo. "No dejes de ir a visitarlo -me recomendó-. Se llama de este modo y de este otro. Estoy segura de que le dará gusto conocerte".</p><p>Entonces no pude hacer otra cosa que decirle que así lo haría, y de tanto decírselo se lo seguí diciendo aun después de que a mis manos les costó trabajo zafarse de sus manos muertas. Todavía antes me había dicho: "No vayas a pedirle nada. Exígele lo nuestro. Lo que estuvo obligado a darme y nunca me dio... El olvido en que nos tuvo, mi hijo, cóbraselo caro".</p><p>El calor aquí es sofocante. El aire pesa, como si estuviera hecho de plomo derretido. No se oyen pájaros, solo el zumbido constante de las moscas que parecen ser las únicas dueñas de estas ruinas.</p>`
-                },
-                'r_poema': {
-                    title: 'Hombres Necios',
-                    type: 'ANÁLISIS',
-                    content: `<p>Hombres necios que acusáis<br>a la mujer sin razón,<br>sin ver que sois la ocasión<br>de lo mismo que culpáis:</p><p>si con ansia sin igual<br>solicitáis su desdén,<br>¿por qué queréis que obren bien<br>si las incitáis al mal?</p><p>En estas redondillas, Sor Juana Inés de la Cruz expone la hipocresía de la sociedad patriarcal del siglo XVII. Utiliza el retruécano y la antítesis para desnudar la contradicción masculina: condenar en la mujer el comportamiento que ellos mismos provocan. La "necedad" a la que alude no es falta de inteligencia, sino terquedad en el error moral.</p><p>El poema es un silogismo poético donde la voz lírica desmantela, estrofa a estrofa, el doble estándar moral. No es una súplica, es una acusación intelectualmente rigurosa.</p>`
-                },
-                'r_redes': {
-                    title: 'Dictadura del Like',
-                    type: 'ARGUMENTATIVO',
-                    content: `<p>Vivimos en la era de la validación externa cuantificable. Las redes sociales han gamificado la interacción humana, convirtiendo la aprobación social en una métrica visible: el "like". Este mecanismo, aparentemente inocuo, ha alterado profundamente nuestra psicología y nuestra forma de relacionarnos.</p><p>El problema no es la tecnología en sí, sino el diseño conductual detrás de ella. Las plataformas están diseñadas para generar descargas de dopamina intermitentes, similares a las de las máquinas tragamonedas. Esto crea una adicción a la retroalimentación inmediata. La autoestima de los jóvenes, en particular, se ha vuelto dependiente de estos números.</p><p>Además, esta dinámica fomenta la homogeneización del pensamiento. Para maximizar los "likes", los usuarios tienden a publicar contenido que agrada a la mayoría, evitando opiniones controvertidas o matizadas. Se sacrifica la autenticidad en el altar de la popularidad algorítmica. Es urgente recuperar espacios de diálogo donde el valor de una idea no se mida por su viralidad, sino por su veracidad.</p>`
-                },
-                'r_lectura': {
-                    title: 'Resistencia Lectora',
-                    type: 'ARGUMENTATIVO',
-                    content: `<p>La lectura profunda es un acto de resistencia. En un mundo dominado por la inmediatez y la fragmentación de la atención, sentarse a leer un texto largo y complejo se ha convertido en una actividad contracultural. El cerebro digital, habituado al escaneo rápido y al hipervínculo, está perdiendo la paciencia cognitiva necesaria para el análisis crítico.</p><p>Maryanne Wolf, neurocientífica cognitiva, advierte que si no ejercitamos los circuitos neuronales de la lectura profunda, estos se atrofian. No perdemos la capacidad de decodificar palabras, pero sí la capacidad de realizar inferencias complejas, de empatizar con perspectivas ajenas y de percibir la belleza estética del lenguaje.</p><p>Defender la lectura no es nostalgia por el papel; es defender nuestra capacidad de pensamiento crítico. Sin lectura profunda, somos más vulnerables a la manipulación, a las noticias falsas y a la simplificación demagógica de la realidad.</p>`
-                }
+                'r_neurop': { title: 'Neuroplasticidad', type: 'CIENCIA', content: `<p>Durante décadas, el dogma central de la neurología sostenía que el cerebro adulto era una estructura estática, incapaz de generar nuevas neuronas o modificar sus conexiones de manera significativa. Sin embargo, investigaciones recientes han derribado este mito, introduciendo el concepto de neuroplasticidad.</p><p>La neuroplasticidad se define como la capacidad del sistema nervioso para cambiar su estructura y su funcionamiento a lo largo de la vida, como reacción a la diversidad del entorno. Este proceso permite a las neuronas regenerarse tanto anatómica como funcionalmente y formar nuevas conexiones sinápticas. La plasticidad cerebral es la propiedad que emerge de la naturaleza y el funcionamiento de las neuronas cuando estas establecen comunicación, y que modula la percepción de los estímulos con el medio, tanto los que entran como los que salen.</p><p>Este descubrimiento tiene implicaciones profundas para la educación y la rehabilitación. Significa que el aprendizaje no es meramente la acumulación de datos, sino un proceso biológico que remodela físicamente el órgano del pensamiento. Así, habilidades perdidas por lesiones pueden ser, en ocasiones, recuperadas entrenando otras áreas del cerebro para que asuman nuevas funciones.</p>` },
+                'r_darkmatter': { title: 'Materia Oscura', type: 'ASTRONOMÍA', content: `<p>Al observar la rotación de las galaxias, los astrónomos se toparon con un problema aritmético fundamental: no había suficiente materia visible para mantener las estrellas en sus órbitas. Según las leyes de Newton, las estrellas en los bordes de las galaxias deberían salir despedidas al espacio. Sin embargo, permanecen unidas.</p><p>Para explicar esta discrepancia, se postuló la existencia de la "materia oscura", una sustancia hipotética que no emite ni refleja luz, pero que ejerce atracción gravitatoria. Se estima que constituye aproximadamente el 85% de la materia del universo. A diferencia de la materia ordinaria (bariones), la materia oscura no interactúa con la fuerza electromagnética, lo que la hace invisible a nuestros telescopios.</p><p>Su detección es, por tanto, indirecta. Sabemos que está ahí por sus efectos gravitacionales sobre la materia visible, la radiación y la estructura a gran escala del universo. Resolver este misterio no solo completaría nuestro modelo del cosmos, sino que podría redefinir nuestra comprensión de la física fundamental.</p>` },
+                'r_rulfo': { title: 'Ecos del Llano', type: 'LITERATURA', content: `<p>Vine a este pueblo porque me dijeron que acá vivía mi padre, un tal Pedro Páramo. Mi madre me lo dijo. Y yo le prometí que vendría a verlo en cuanto ella muriera. Le apreté sus manos en señal de que lo haría; pues ella estaba por morirse y yo en un plan de prometerlo todo. "No dejes de ir a visitarlo -me recomendó-. Se llama de este modo y de este otro. Estoy segura de que le dará gusto conocerte".</p><p>Entonces no pude hacer otra cosa que decirle que así lo haría, y de tanto decírselo se lo seguí diciendo aun después de que a mis manos les costó trabajo zafarse de sus manos muertas. Todavía antes me había dicho: "No vayas a pedirle nada. Exígele lo nuestro. Lo que estuvo obligado a darme y nunca me dio... El olvido en que nos tuvo, mi hijo, cóbraselo caro".</p><p>El calor aquí es sofocante. El aire pesa, como si estuviera hecho de plomo derretido. No se oyen pájaros, solo el zumbido constante de las moscas que parecen ser las únicas dueñas de estas ruinas.</p>` },
+                'r_poema': { title: 'Hombres Necios', type: 'ANÁLISIS', content: `<p>Hombres necios que acusáis<br>a la mujer sin razón,<br>sin ver que sois la ocasión<br>de lo mismo que culpáis:</p><p>si con ansia sin igual<br>solicitáis su desdén,<br>¿por qué queréis que obren bien<br>si las incitáis al mal?</p><p>En estas redondillas, Sor Juana Inés de la Cruz expone la hipocresía de la sociedad patriarcal del siglo XVII. Utiliza el retruécano y la antítesis para desnudar la contradicción masculina: condenar en la mujer el comportamiento que ellos mismos provocan. La "necedad" a la que alude no es falta de inteligencia, sino terquedad en el error moral.</p><p>El poema es un silogismo poético donde la voz lírica desmantela, estrofa a estrofa, el doble estándar moral. No es una súplica, es una acusación intelectualmente rigurosa.</p>` },
+                'r_redes': { title: 'Dictadura del Like', type: 'ARGUMENTATIVO', content: `<p>Vivimos en la era de la validación externa cuantificable. Las redes sociales han gamificado la interacción humana, convirtiendo la aprobación social en una métrica visible: el "like". Este mecanismo, aparentemente inocuo, ha alterado profundamente nuestra psicología y nuestra forma de relacionarnos.</p><p>El problema no es la tecnología en sí, sino el diseño conductual detrás de ella. Las plataformas están diseñadas para generar descargas de dopamina intermitentes, similares a las de las máquinas tragamonedas. Esto crea una adicción a la retroalimentación inmediata. La autoestima de los jóvenes, en particular, se ha vuelto dependiente de estos números.</p><p>Además, esta dinámica fomenta la homogeneización del pensamiento. Para maximizar los "likes", los usuarios tienden a publicar contenido que agrada a la mayoría, evitando opiniones controvertidas o matizadas. Se sacrifica la autenticidad en el altar de la popularidad algorítmica. Es urgente recuperar espacios de diálogo donde el valor de una idea no se mida por su viralidad, sino por su veracidad.</p>` },
+                'r_lectura': { title: 'Resistencia Lectora', type: 'ARGUMENTATIVO', content: `<p>La lectura profunda es un acto de resistencia. En un mundo dominado por la inmediatez y la fragmentación de la atención, sentarse a leer un texto largo y complejo se ha convertido en una actividad contracultural. El cerebro digital, habituado al escaneo rápido y al hipervínculo, está perdiendo la paciencia cognitiva necesaria para el análisis crítico.</p><p>Maryanne Wolf, neurocientífica cognitiva, advierte que si no ejercitamos los circuitos neuronales de la lectura profunda, estos se atrofian. No perdemos la capacidad de decodificar palabras, pero sí la capacidad de realizar inferencias complejas, de empatizar con perspectivas ajenas y de percibir la belleza estética del lenguaje.</p><p>Defender la lectura no es nostalgia por el papel; es defender nuestra capacidad de pensamiento crítico. Sin lectura profunda, somos más vulnerables a la manipulación, a las noticias falsas y a la simplificación demagógica de la realidad.</p>` }
             },
             questions: [
                 // --- EXAMEN 1 (01-20) ---
@@ -436,7 +399,6 @@
                 app.renderDashboard();
             },
 
-            // --- MOBILE UI LOGIC ---
             switchMobileTab: (tab) => {
                 app.state.mobileTab = tab;
                 const paneText = document.getElementById('pane-text');
@@ -445,32 +407,23 @@
                 const btnQuestion = document.getElementById('tab-question');
 
                 if (tab === 'text') {
-                    // Show Text
                     paneText.classList.remove('mobile-hidden');
                     paneQuestion.classList.add('mobile-hidden');
-                    
-                    // Style Buttons
                     btnText.classList.add('bg-black', 'text-white');
                     btnText.classList.remove('bg-off-paper', 'text-black');
                     btnText.classList.add('border-r', 'border-gray-300');
-                    
                     btnQuestion.classList.remove('bg-black', 'text-white');
                     btnQuestion.classList.add('bg-off-paper', 'text-black');
                 } else {
-                    // Show Question
                     paneText.classList.add('mobile-hidden');
                     paneQuestion.classList.remove('mobile-hidden');
-                    
-                    // Style Buttons
                     btnQuestion.classList.add('bg-black', 'text-white');
                     btnQuestion.classList.remove('bg-off-paper', 'text-black');
-                    
                     btnText.classList.remove('bg-black', 'text-white');
                     btnText.classList.add('bg-off-paper', 'text-black');
                 }
             },
 
-            // --- CORE LOGIC ---
             renderDashboard: () => {
                 const list = document.getElementById('exam-list');
                 list.innerHTML = db.exams.map((exam) => `
@@ -532,7 +485,6 @@
                         document.getElementById('reading-content').innerHTML = q.reading.content;
                         document.getElementById('reading-tag').innerText = q.reading.type;
                         contentDiv.style.opacity = '1';
-                        // Reset Scroll
                         document.getElementById('pane-text').scrollTop = 0;
                     }, 200);
                 }
@@ -564,9 +516,6 @@
 
                 document.getElementById('btn-prev').disabled = index === 0;
                 document.getElementById('btn-prev').style.opacity = index === 0 ? '0.3' : '1';
-                
-                // Scroll Question Pane to Top on load (important for mobile)
-                document.querySelector('#pane-question > div.overflow-y-auto').scrollTop = 0;
             },
 
             selectAnswer: (qIndex, optIndex) => {
@@ -635,27 +584,32 @@
                     }
 
                     const item = document.createElement('div');
-                    item.className = `p-6 bg-white ${isCorrect ? '' : 'border-l-4 border-red-500'}`;
+                    item.className = `p-5 md:p-6 bg-white ${isCorrect ? '' : 'border-l-4 border-red-500'} mb-4 md:mb-0 shadow-sm md:shadow-none`;
                     item.innerHTML = `
-                        <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <div class="flex flex-row justify-between items-center mb-4">
                             <span class="text-mono-sm font-bold text-gray-400">REACTIVO ${(i + 1).toString().padStart(2, '0')}</span>
-                            <span class="text-mono-sm font-bold ${isCorrect ? 'text-green-600' : 'text-red-600'}">
+                            <span class="text-mono-sm font-bold ${isCorrect ? 'text-green-600 bg-green-50 px-2 py-1' : 'text-red-600 bg-red-50 px-2 py-1'}">
                                 ${isCorrect ? 'CORRECTA' : 'INCORRECTA'}
                             </span>
                         </div>
-                        <p class="text-lg font-bold mb-4 text-black">${q.text}</p>
-                        <div class="grid md:grid-cols-2 gap-6 text-sm mb-4">
-                            <div class="bg-gray-50 p-3 border border-gray-100">
+                        <p class="text-base md:text-lg font-bold mb-5 text-black leading-snug">${q.text}</p>
+                        
+                        <div class="flex flex-col gap-4 mb-5">
+                            <div class="bg-gray-50 p-4 border-l-2 border-gray-400">
                                 <span class="block text-mono-sm text-gray-400 mb-1">TU RESPUESTA</span>
-                                <span class="font-bold">${userAns !== undefined ? q.opts[userAns] : '---'}</span>
+                                <span class="font-bold text-sm md:text-base text-black block leading-snug">${userAns !== undefined ? q.opts[userAns] : '---'}</span>
                             </div>
                             ${!isCorrect ? `
-                            <div class="bg-gray-50 p-3 border border-gray-100">
-                                <span class="block text-mono-sm text-gray-400 mb-1">CORRECTA</span>
-                                <span class="font-bold text-black">${q.opts[q.ans]}</span>
+                            <div class="bg-black text-white p-4 border-l-2 border-gray-600">
+                                <span class="block text-mono-sm text-gray-400 mb-1">RESPUESTA CORRECTA</span>
+                                <span class="font-bold text-sm md:text-base block leading-snug">${q.opts[q.ans]}</span>
                             </div>` : ''}
                         </div>
-                        <p class="text-xs text-gray-500 mt-2 font-mono">JUSTIFICACIÓN: ${q.expl}</p>
+                        
+                        <div class="bg-off-paper p-4 text-xs md:text-sm text-gray-600 font-medium leading-relaxed border border-gray-200">
+                            <span class="text-mono-sm text-black block mb-1">JUSTIFICACIÓN:</span>
+                            ${q.expl}
+                        </div>
                     `;
                     reviewList.appendChild(item);
                 });
