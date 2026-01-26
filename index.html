@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EstudiandoAndo | V.05.2 Mobile Fix</title>
+    <title>EstudiandoAndo | V.05.3 Scroll Fix</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&family=Charter:wght@400;700&display=swap" rel="stylesheet">
@@ -27,29 +27,28 @@
                     },
                     backgroundImage: {
                         'hero-gradient': 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
-                    },
-                    screens: {
-                        'tall': { 'raw': '(min-height: 800px)' },
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Fix for mobile browser bars (Dynamic Viewport Height) */
+        /* CRITICAL: Dynamic Viewport Height for Mobile Scrolling */
         body { 
             background-color: #F2F2F2; 
             color: #050505; 
             -webkit-font-smoothing: antialiased; 
-            height: 100vh; /* Fallback */
+            height: 100vh;
             height: 100dvh; 
+            overflow: hidden; /* Prevent body scroll, handle inside containers */
         }
         
         .text-huge { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; }
         .text-mono-sm { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
 
+        /* Custom Scrollbar Styles */
         .custom-scroll::-webkit-scrollbar { width: 4px; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #111; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #111; border-radius: 2px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 
         .fade-in { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
@@ -62,7 +61,7 @@
         }
     </style>
 </head>
-<body class="flex flex-col overflow-hidden font-sans bg-off-paper selection:bg-black selection:text-white">
+<body class="flex flex-col font-sans bg-off-paper selection:bg-black selection:text-white">
 
     <!-- Header -->
     <header class="h-16 flex-none z-50 sticky top-0 bg-white/90 backdrop-blur border-b border-off-black/5">
@@ -71,7 +70,7 @@
                 <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-lg group-hover:bg-gray-800 transition-colors">EA</div>
                 <div class="flex flex-col justify-center">
                     <span class="font-bold text-xs tracking-tight leading-none">ESTUDIANDO ANDO</span>
-                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">MOBILE FIX V.05.2</span>
+                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">SCROLL FIX V.05.3</span>
                 </div>
             </div>
             
@@ -88,10 +87,10 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow relative overflow-hidden flex flex-col">
+    <main class="flex-grow relative overflow-hidden flex flex-col h-full">
         
         <!-- DASHBOARD VIEW -->
-        <div id="dashboard-view" class="h-full overflow-y-auto custom-scroll">
+        <div id="dashboard-view" class="h-full overflow-y-auto custom-scroll w-full">
             <div class="w-full bg-hero-gradient text-white pt-20 pb-24 px-4 md:px-8 shadow-xl relative overflow-hidden fade-in">
                 <div class="absolute inset-0" style="background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px;"></div>
                 <div class="max-w-screen-2xl mx-auto relative z-10">
@@ -99,13 +98,13 @@
                         <div class="max-w-3xl">
                             <div class="inline-flex items-center gap-2 border border-white/20 px-3 py-1 rounded-full mb-8 bg-white/5 backdrop-blur-md">
                                 <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                                <span class="text-mono-sm tracking-widest text-white/80">SISTEMA OPTIMIZADO V.05.2</span>
+                                <span class="text-mono-sm tracking-widest text-white/80">SCROLL REPARADO V.05.3</span>
                             </div>
                             <h1 class="text-huge font-bold mb-6 text-white leading-none">
-                                PRECISIÓN<br>MÓVIL.
+                                FLUIDEZ<br>TOTAL.
                             </h1>
                             <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-2xl">
-                                Hemos recalibrado el algoritmo y la interfaz. Ahora la experiencia es fluida y completa en cualquier dispositivo.
+                                Hemos rediseñado el motor de desplazamiento para garantizar que cada pregunta sea completamente legible en cualquier dispositivo.
                             </p>
                         </div>
                         <div class="hidden md:block text-right">
@@ -149,17 +148,17 @@
                 <footer class="mt-20 py-12 border-t border-gray-200 text-center">
                     <p class="text-mono-sm text-gray-400">
                         PÁGINA DESARROLLADA POR ESTUDIANDO ANDO SITIO DE APOYO AL ESTUDIANTE 2026<br>
-                        VERSIÓN DE SISTEMA V.05.2 (MOBILE FIX)
+                        VERSIÓN DE SISTEMA V.05.3 (SCROLL FIX)
                     </p>
                 </footer>
             </div>
         </div>
 
         <!-- EXAM VIEW -->
-        <div id="exam-view" class="hidden h-full flex flex-col md:flex-row relative bg-white">
+        <div id="exam-view" class="hidden h-full flex flex-col md:flex-row relative bg-white w-full">
             
             <!-- MOBILE TABS -->
-            <div class="mobile-only flex-none bg-off-paper border-b border-gray-300 z-20">
+            <div class="mobile-only flex-none bg-off-paper border-b border-gray-300 z-20 w-full">
                 <div class="grid grid-cols-2 text-center text-mono-sm font-bold">
                     <button onclick="app.switchMobileTab('text')" id="tab-text" class="py-4 border-r border-gray-300 bg-black text-white transition-colors">
                         LECTURA
@@ -171,7 +170,7 @@
             </div>
 
             <!-- Left: Text Column -->
-            <div id="pane-text" class="flex-1 w-full md:w-1/2 overflow-y-auto custom-scroll bg-[#FAFAFA] border-r border-gray-200 relative">
+            <div id="pane-text" class="flex-1 w-full md:w-1/2 overflow-y-auto custom-scroll bg-[#FAFAFA] border-r border-gray-200 relative min-h-0">
                 <div class="sticky top-0 bg-[#FAFAFA]/95 backdrop-blur px-6 py-4 z-10 border-b border-gray-200 flex justify-between items-center">
                     <span class="text-mono-sm text-gray-500">/ DOCUMENTO FUENTE</span>
                     <span id="reading-tag" class="text-mono-sm bg-gray-200 text-black px-2 py-1 font-bold"></span>
@@ -184,14 +183,15 @@
             </div>
 
             <!-- Right: Question Column -->
-            <div id="pane-question" class="flex-1 w-full md:w-1/2 flex flex-col bg-white mobile-hidden">
+            <div id="pane-question" class="flex-1 w-full md:w-1/2 flex flex-col bg-white mobile-hidden min-h-0">
                 <div class="h-1 w-full bg-gray-100 flex-none">
                     <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
                 </div>
                 
-                <!-- FIX: Changed justify-center to justify-start and added more padding for safe scrolling -->
+                <!-- FIX: min-h-0 added to parent, flex-grow, and overflow-y-auto ensures this div takes available space and scrolls internally -->
+                <!-- Added large pb-32 to ensure bottom content isn't hidden -->
                 <div class="flex-grow overflow-y-auto custom-scroll p-6 md:p-16 relative">
-                    <div class="max-w-xl mx-auto min-h-full flex flex-col justify-start md:justify-center pt-8 pb-20 md:py-12">
+                    <div class="max-w-xl mx-auto flex flex-col justify-start pt-4 pb-32">
                         <div class="flex items-center justify-between border-b border-black mb-8 pb-2">
                             <span class="text-mono-sm font-bold">REACTIVO</span>
                             <span class="text-mono-sm font-bold"><span id="q-current">01</span> / 20</span>
@@ -202,14 +202,12 @@
                         <div id="options-container" class="space-y-0">
                             <!-- Options -->
                         </div>
-                        <!-- Spacer element for extra safe scrolling on mobile -->
-                        <div class="h-12 md:hidden"></div>
                     </div>
                 </div>
 
-                <!-- Navigation Minimalista -->
-                <div class="p-6 md:p-8 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 safe-area-pb">
-                    <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2">
+                <!-- Navigation Minimalista (Fixed Height) -->
+                <div class="p-4 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 h-20">
+                    <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2 px-4 py-2">
                         ← ANTERIOR
                     </button>
                     <!-- Mobile Toggle -->
@@ -222,7 +220,7 @@
         </div>
 
         <!-- RESULTS VIEW -->
-        <div id="results-view" class="hidden h-full overflow-y-auto custom-scroll bg-off-paper fade-in">
+        <div id="results-view" class="hidden h-full overflow-y-auto custom-scroll bg-off-paper fade-in w-full">
             <div class="max-w-5xl mx-auto p-4 md:p-16">
                 <!-- Main Card -->
                 <div class="bg-white border border-gray-200 shadow-sm mb-8">
@@ -438,6 +436,7 @@
                 app.renderDashboard();
             },
 
+            // --- MOBILE UI LOGIC ---
             switchMobileTab: (tab) => {
                 app.state.mobileTab = tab;
                 const paneText = document.getElementById('pane-text');
@@ -446,23 +445,32 @@
                 const btnQuestion = document.getElementById('tab-question');
 
                 if (tab === 'text') {
+                    // Show Text
                     paneText.classList.remove('mobile-hidden');
                     paneQuestion.classList.add('mobile-hidden');
+                    
+                    // Style Buttons
                     btnText.classList.add('bg-black', 'text-white');
                     btnText.classList.remove('bg-off-paper', 'text-black');
                     btnText.classList.add('border-r', 'border-gray-300');
+                    
                     btnQuestion.classList.remove('bg-black', 'text-white');
                     btnQuestion.classList.add('bg-off-paper', 'text-black');
                 } else {
+                    // Show Question
                     paneText.classList.add('mobile-hidden');
                     paneQuestion.classList.remove('mobile-hidden');
+                    
+                    // Style Buttons
                     btnQuestion.classList.add('bg-black', 'text-white');
                     btnQuestion.classList.remove('bg-off-paper', 'text-black');
+                    
                     btnText.classList.remove('bg-black', 'text-white');
                     btnText.classList.add('bg-off-paper', 'text-black');
                 }
             },
 
+            // --- CORE LOGIC ---
             renderDashboard: () => {
                 const list = document.getElementById('exam-list');
                 list.innerHTML = db.exams.map((exam) => `
@@ -524,6 +532,7 @@
                         document.getElementById('reading-content').innerHTML = q.reading.content;
                         document.getElementById('reading-tag').innerText = q.reading.type;
                         contentDiv.style.opacity = '1';
+                        // Reset Scroll
                         document.getElementById('pane-text').scrollTop = 0;
                     }, 200);
                 }
@@ -555,6 +564,9 @@
 
                 document.getElementById('btn-prev').disabled = index === 0;
                 document.getElementById('btn-prev').style.opacity = index === 0 ? '0.3' : '1';
+                
+                // Scroll Question Pane to Top on load (important for mobile)
+                document.querySelector('#pane-question > div.overflow-y-auto').scrollTop = 0;
             },
 
             selectAnswer: (qIndex, optIndex) => {
