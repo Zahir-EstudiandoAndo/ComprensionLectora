@@ -21,8 +21,8 @@
                         off: {
                             black: '#050505',
                             white: '#FFFFFF',
-                            paper: '#F2F2F2',
-                            border: '#E5E5E5',
+                            paper: '#F4F4F5',
+                            border: '#E4E4E7',
                         }
                     },
                     backgroundImage: {
@@ -43,9 +43,8 @@
                         }
                     },
                     screens: {
-                        // AQUÍ ESTÁ LA CLAVE: Definimos 'lg' como el inicio de la vista de PC
-                        'md': '768px',  // Tablet Portrait
-                        'lg': '1024px', // Desktop / Tablet Landscape
+                        'md': '768px',  // Tablet Vertical
+                        'lg': '1024px', // PC / Tablet Horizontal Grande
                     }
                 }
             }
@@ -53,30 +52,35 @@
     </script>
     <style>
         body { 
-            background-color: #F2F2F2; 
+            background-color: #F4F4F5; 
             color: #050505; 
             -webkit-font-smoothing: antialiased; 
             height: 100dvh; 
             overflow: hidden; 
         }
         
-        .text-huge { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; }
-        .text-mono-sm { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+        .text-huge { font-size: clamp(3rem, 8vw, 6rem); line-height: 0.9; letter-spacing: -0.04em; }
+        .text-mono-sm { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; }
 
         .custom-scroll::-webkit-scrollbar { width: 4px; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #111; border-radius: 2px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #18181b; border-radius: 2px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
 
-        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
 
-        /* Lógica Responsiva Ajustada para Tablet */
-        .mobile-hidden { display: none !important; }
-        
-        /* Solo mostramos la vista dividida en pantallas GRANDES (PC/Laptop > 1024px) */
+        /* --- ADAPTACIÓN TABLET --- */
+        .pc-hidden { display: none !important; }
+        .mobile-tabs { display: flex !important; }
+
+        /* A partir de 1024px (PC), cambiamos el comportamiento */
         @media (min-width: 1024px) {
-            .mobile-hidden { display: flex !important; }
-            .mobile-only { display: none !important; }
+            .pc-hidden { display: flex !important; } 
+            .mobile-tabs { display: none !important; } 
+            
+            #pane-text, #pane-question { display: block !important; width: 50% !important; }
+            #pane-question { display: flex !important; flex-direction: column !important; }
         }
     </style>
 </head>
@@ -84,7 +88,7 @@
 
     <!-- Header -->
     <header class="h-16 flex-none z-50 sticky top-0 bg-white/90 backdrop-blur border-b border-off-black/5">
-        <div class="max-w-screen-2xl mx-auto px-4 lg:px-8 h-full flex justify-between items-center">
+        <div class="max-w-screen-2xl mx-auto px-4 md:px-8 h-full flex justify-between items-center">
             <div class="flex items-center gap-3 cursor-pointer group" onclick="app.returnToDashboard()">
                 <div class="w-9 h-9 bg-black text-white flex items-center justify-center font-bold text-lg group-hover:scale-105 transition-transform duration-300">EA</div>
                 <div class="flex flex-col justify-center">
@@ -186,12 +190,10 @@
         </div>
 
         <!-- EXAM VIEW -->
-        <!-- Cambiado md:flex-row a lg:flex-row para que en Tablet (md) se comporte como móvil (columna) -->
-        <div id="exam-view" class="hidden h-full flex flex-col lg:flex-row relative bg-white w-full">
+        <div id="exam-view" class="hidden h-full flex-col lg:flex-row relative bg-white w-full">
             
             <!-- TABS (Visible en Movil Y TABLET) -->
-            <!-- La clase mobile-only ahora se oculta solo en LG (PC) -->
-            <div class="mobile-only flex-none bg-off-paper border-b border-gray-300 z-20 w-full">
+            <div class="mobile-tabs flex-none bg-off-paper border-b border-gray-300 z-20 w-full">
                 <div class="grid grid-cols-2 text-center text-mono-sm font-bold">
                     <button onclick="app.switchMobileTab('text')" id="tab-text" class="py-4 border-r border-gray-300 bg-black text-white transition-colors">LECTURA</button>
                     <button onclick="app.switchMobileTab('question')" id="tab-question" class="py-4 hover:bg-white transition-colors">PREGUNTA</button>
@@ -199,31 +201,31 @@
             </div>
 
             <!-- Left: Text Column -->
-            <div id="pane-text" class="flex-1 w-full lg:w-1/2 overflow-y-auto custom-scroll bg-[#FAFAFA] border-r border-gray-200 relative min-h-0">
+            <div id="pane-text" class="flex-1 w-full lg:w-1/2 overflow-y-auto custom-scroll bg-[#FAFAFA] border-r border-gray-200 relative min-h-0 pc-hidden">
                 <div class="sticky top-0 bg-[#FAFAFA]/95 backdrop-blur px-6 py-4 z-10 border-b border-gray-200 flex justify-between items-center">
                     <span class="text-mono-sm text-gray-500">/ DOCUMENTO FUENTE</span>
                     <span id="reading-tag" class="text-mono-sm bg-gray-200 text-black px-2 py-1 font-bold"></span>
                 </div>
-                <div class="px-6 py-12 md:px-12 lg:px-20 max-w-3xl mx-auto">
-                    <h2 id="reading-title" class="font-bold text-3xl lg:text-4xl mb-10 leading-tight tracking-tight text-black"></h2>
-                    <div id="reading-content" class="reading-content font-serif text-lg lg:text-xl leading-relaxed text-gray-800"></div>
+                <div class="px-6 py-12 md:px-16 md:py-20 max-w-3xl mx-auto">
+                    <h2 id="reading-title" class="font-bold text-3xl md:text-4xl mb-10 leading-tight tracking-tight text-black"></h2>
+                    <div id="reading-content" class="reading-content font-serif text-lg md:text-xl leading-relaxed text-gray-800"></div>
                     <div class="h-32"></div>
                 </div>
             </div>
 
             <!-- Right: Question Column -->
-            <div id="pane-question" class="flex-1 w-full lg:w-1/2 flex flex-col bg-white mobile-hidden min-h-0">
+            <div id="pane-question" class="flex-1 w-full lg:w-1/2 flex flex-col bg-white pc-hidden min-h-0 mobile-hidden">
                 <div class="h-1 w-full bg-gray-100 flex-none">
                     <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
                 </div>
                 
-                <div class="flex-grow overflow-y-auto custom-scroll p-6 lg:p-16 relative">
+                <div class="flex-grow overflow-y-auto custom-scroll p-6 md:p-16 relative">
                     <div class="max-w-xl mx-auto flex flex-col justify-start pt-4 pb-32">
                         <div class="flex items-center justify-between border-b border-black mb-8 pb-2">
                             <span class="text-mono-sm font-bold">REACTIVO</span>
                             <span class="text-mono-sm font-bold"><span id="q-current">01</span> / 20</span>
                         </div>
-                        <h3 id="question-text" class="text-xl lg:text-2xl font-bold mb-12 leading-snug text-black"></h3>
+                        <h3 id="question-text" class="text-xl md:text-2xl font-bold mb-12 leading-snug text-black"></h3>
                         <div id="options-container" class="space-y-0"></div>
                     </div>
                 </div>
@@ -231,7 +233,7 @@
                 <!-- Navigation -->
                 <div class="p-4 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 h-20">
                     <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2 px-4 py-2">← ANTERIOR</button>
-                    <!-- El botón VER TEXTO se oculta en PC (lg:hidden) pero se muestra en Tablet -->
+                    <!-- Tablet/Mobile Toggle -->
                     <button onclick="app.switchMobileTab('text')" class="lg:hidden text-mono-sm border border-gray-300 px-4 py-2 rounded hover:bg-gray-100">VER TEXTO</button>
                     <div class="w-20 hidden lg:block"></div>
                 </div>
@@ -240,37 +242,37 @@
 
         <!-- RESULTS VIEW -->
         <div id="results-view" class="hidden h-full overflow-y-auto custom-scroll bg-off-paper fade-in w-full">
-            <div class="max-w-5xl mx-auto p-4 lg:p-16">
+            <div class="max-w-5xl mx-auto p-4 md:p-16">
                 <!-- Main Card -->
                 <div class="bg-white border border-gray-200 shadow-sm mb-8">
-                    <div class="p-6 lg:p-12 border-b border-gray-200">
-                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-8">
+                    <div class="p-6 md:p-12 border-b border-gray-200">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8">
                             <div>
-                                <h2 class="text-3xl lg:text-5xl font-bold tracking-tight mb-2">INFORME</h2>
+                                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-2">INFORME</h2>
                                 <p class="text-mono-sm text-gray-500">ESTUDIANDO ANDO V0.5.5 // DIAGNÓSTICO</p>
                             </div>
-                            <div class="mt-6 lg:mt-0 text-right w-full lg:w-auto flex justify-between lg:block items-end border-t lg:border-0 border-gray-100 pt-4 lg:pt-0">
-                                <div class="text-mono-sm text-gray-400 lg:hidden">CALIFICACIÓN</div>
+                            <div class="mt-6 md:mt-0 text-right w-full md:w-auto flex justify-between md:block items-end border-t md:border-0 border-gray-100 pt-4 md:pt-0">
+                                <div class="text-mono-sm text-gray-400 md:hidden">CALIFICACIÓN</div>
                                 <div>
-                                    <div class="text-6xl lg:text-7xl font-bold tabular-nums tracking-tighter leading-none" id="score-percent">0%</div>
-                                    <div class="text-mono-sm mt-2 font-bold bg-black text-white inline-block px-2 py-1 hidden lg:inline-block">PUNTAJE GLOBAL</div>
+                                    <div class="text-6xl md:text-7xl font-bold tabular-nums tracking-tighter leading-none" id="score-percent">0%</div>
+                                    <div class="text-mono-sm mt-2 font-bold bg-black text-white inline-block px-2 py-1 hidden md:inline-block">PUNTAJE GLOBAL</div>
                                 </div>
                             </div>
                         </div>
                         
-                        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center justify-center pt-4 lg:pt-8">
-                            <div class="chart-wrapper w-40 h-40 lg:w-48 lg:h-48 flex-none">
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center pt-4 md:pt-8">
+                            <div class="chart-wrapper w-40 h-40 md:w-48 md:h-48 flex-none">
                                 <canvas id="resultsChart"></canvas>
                             </div>
                             <div class="flex-grow w-full">
                                 <div class="text-mono-sm text-gray-400 mb-2">/ ANÁLISIS DE RENDIMIENTO</div>
-                                <p class="text-lg font-medium leading-relaxed mb-6 text-center lg:text-left" id="score-feedback"></p>
+                                <p class="text-lg font-medium leading-relaxed mb-6 text-center md:text-left" id="score-feedback"></p>
                                 <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 border-t border-gray-100 pt-4">
-                                    <div class="text-center lg:text-left">
+                                    <div class="text-center md:text-left">
                                         <span class="block text-mono-sm text-gray-400">TIEMPO TOTAL</span>
                                         <span id="res-time" class="font-bold text-black text-lg">00:00</span>
                                     </div>
-                                    <div class="text-center lg:text-left">
+                                    <div class="text-center md:text-left">
                                         <span class="block text-mono-sm text-gray-400">VELOCIDAD</span>
                                         <span id="res-pace" class="font-bold text-black text-lg">0s/preg</span>
                                     </div>
@@ -279,12 +281,12 @@
                         </div>
                     </div>
 
-                    <div class="p-6 lg:p-12 bg-gray-50 border-b border-gray-200">
+                    <div class="p-6 md:p-12 bg-gray-50 border-b border-gray-200">
                         <h3 class="text-mono-sm font-bold text-black mb-6">DESEMPEÑO POR ÁREA</h3>
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="category-stats"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="category-stats"></div>
                     </div>
 
-                    <div class="p-6 lg:p-12 bg-white">
+                    <div class="p-6 md:p-12 bg-white">
                         <h3 class="text-mono-sm font-bold text-black mb-4">ESTRATEGIA DE MEJORA</h3>
                         <div id="recommendation-box" class="p-6 border-l-4 border-black bg-gray-50"></div>
                     </div>
@@ -292,11 +294,11 @@
 
                 <div class="mb-12">
                     <h3 class="text-mono-sm font-bold mb-6 border-b border-black pb-4">REVISIÓN TÉCNICA</h3>
-                    <div id="review-list" class="space-y-4 lg:space-y-px lg:bg-gray-200 lg:border lg:border-gray-200"></div>
+                    <div id="review-list" class="space-y-4 md:space-y-px md:bg-gray-200 md:border md:border-gray-200"></div>
                 </div>
                 
                 <div class="pb-12 text-center">
-                    <button onclick="app.returnToDashboard()" class="w-full lg:w-auto lg:px-16 py-5 bg-black text-white hover:bg-gray-900 transition-all transform hover:-translate-y-1 text-mono-sm font-bold tracking-widest shadow-xl uppercase">
+                    <button onclick="app.returnToDashboard()" class="w-full md:w-auto md:px-16 py-5 bg-black text-white hover:bg-gray-900 transition-all transform hover:-translate-y-1 text-mono-sm font-bold tracking-widest shadow-xl uppercase">
                         Volver al Inicio
                     </button>
                 </div>
@@ -419,8 +421,8 @@
 
                 if (tab === 'text') {
                     // Show Text
-                    paneText.classList.remove('mobile-hidden');
-                    paneQuestion.classList.add('mobile-hidden');
+                    paneText.classList.remove('pc-hidden');
+                    paneQuestion.classList.add('pc-hidden');
                     
                     // Style Buttons
                     btnText.classList.add('bg-black', 'text-white');
@@ -431,8 +433,8 @@
                     btnQuestion.classList.add('bg-off-paper', 'text-black');
                 } else {
                     // Show Question
-                    paneText.classList.add('mobile-hidden');
-                    paneQuestion.classList.remove('mobile-hidden');
+                    paneText.classList.add('pc-hidden');
+                    paneQuestion.classList.remove('pc-hidden');
                     
                     // Style Buttons
                     btnQuestion.classList.add('bg-black', 'text-white');
@@ -445,8 +447,10 @@
 
             renderDashboard: () => {
                 const list = document.getElementById('exam-list');
+                // Grid Responsive: 1 col (movil), 2 cols (tablet), 3 cols (pc)
+                list.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-24";
                 list.innerHTML = db.exams.map((exam) => `
-                    <div class="group border border-gray-200 bg-white p-6 hover:border-black transition-all cursor-pointer flex flex-col md:flex-row justify-between md:items-center shadow-sm hover:shadow-md" onclick="app.startExam('${exam.id}')">
+                    <div class="group border border-gray-200 bg-white p-6 hover:border-black transition-all cursor-pointer flex flex-col justify-between shadow-sm hover:shadow-md h-full" onclick="app.startExam('${exam.id}')">
                         <div class="flex items-start md:items-center gap-6">
                             <span class="text-mono-sm font-bold bg-gray-100 text-black px-2 py-1">${exam.idx}</span>
                             <div>
@@ -454,10 +458,10 @@
                                 <p class="text-sm text-gray-500 mt-1 max-w-md">${exam.desc}</p>
                             </div>
                         </div>
-                        <div class="mt-6 md:mt-0 flex items-center gap-6 text-mono-sm">
+                        <div class="mt-6 md:mt-0 flex items-center gap-6 text-mono-sm pt-4 border-t border-gray-100">
                             <span class="text-gray-400 font-bold">${exam.questions} REACTIVOS</span>
                             <span class="text-gray-400 font-bold">${exam.time}</span>
-                            <span class="bg-black text-white px-6 py-3 font-bold group-hover:bg-gray-800 transition-colors">INICIAR</span>
+                            <span class="bg-black text-white px-6 py-3 font-bold group-hover:bg-gray-800 transition-colors ml-auto">INICIAR</span>
                         </div>
                     </div>
                 `).join('');
@@ -484,8 +488,9 @@
                 document.getElementById('q-current').innerText = '01';
                 
                 app.switchView('exam-view');
-                // Force tab view for mobile/tablet on start
+                // Force Tab View for < 1024px
                 app.switchMobileTab('question');
+                
                 document.getElementById('exam-timer-display').classList.remove('hidden');
                 document.getElementById('exit-btn').classList.remove('hidden');
                 
@@ -538,9 +543,10 @@
                 document.getElementById('btn-prev').disabled = index === 0;
                 document.getElementById('btn-prev').style.opacity = index === 0 ? '0.3' : '1';
                 
-                // Scroll reset for question pane on mobile
-                if(window.innerWidth < 1024) {
-                    document.querySelector('#pane-question .overflow-y-auto').scrollTop = 0;
+                // Safe scroll reset
+                if (window.innerWidth < 1024) {
+                     const qPane = document.querySelector('#pane-question .overflow-y-auto');
+                     if(qPane) qPane.scrollTop = 0;
                 }
             },
 
@@ -765,5 +771,3 @@
     </script>
 </body>
 </html>
-
-
