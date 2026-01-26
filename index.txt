@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EstudiandoAndo | V.05.5 Button Fix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&family=Charter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Charter', 'serif'],
+                    },
+                    colors: {
+                        off: {
+                            black: '#050505',
+                            white: '#FFFFFF',
+                            paper: '#F2F2F2',
+                            border: '#E5E5E5',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            background-color: #F2F2F2; 
+            color: #050505; 
+            -webkit-font-smoothing: antialiased; 
+            height: 100dvh; 
+            overflow: hidden; 
+        }
+        
+        .text-huge { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; }
+        .text-mono-sm { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #111; border-radius: 2px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+
+        .fade-in { animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .mobile-hidden { display: none !important; }
+        @media (min-width: 768px) {
+            .mobile-hidden { display: flex !important; }
+            .mobile-only { display: none !important; }
+        }
+    </style>
+</head>
+<body class="flex flex-col font-sans bg-off-paper selection:bg-black selection:text-white">
+
+    <!-- Header -->
+    <header class="h-16 flex-none z-50 sticky top-0 bg-white/90 backdrop-blur border-b border-off-black/5">
+        <div class="max-w-screen-2xl mx-auto px-4 md:px-8 h-full flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="app.returnToDashboard()">
+                <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-lg group-hover:bg-gray-800 transition-colors">EA</div>
+                <div class="flex flex-col justify-center">
+                    <span class="font-bold text-xs tracking-tight leading-none">ESTUDIANDO ANDO</span>
+                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">V.05.5 FINAL</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div id="exam-timer-display" class="hidden flex items-center gap-3">
+                    <span class="text-mono-sm opacity-40 hidden md:inline">TIEMPO</span>
+                    <div id="timer" class="font-mono text-lg font-medium tabular-nums bg-black text-white px-2 py-0.5">00:00</div>
+                </div>
+                <button onclick="app.returnToDashboard()" id="exit-btn" class="hidden text-mono-sm border border-black/10 px-4 py-1.5 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all">
+                    SALIR
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative overflow-hidden flex flex-col h-full">
+        
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="h-full overflow-y-auto custom-scroll w-full">
+            <div class="w-full bg-hero-gradient text-white pt-20 pb-24 px-4 md:px-8 shadow-xl relative overflow-hidden fade-in">
+                <div class="absolute inset-0" style="background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 40px 40px;"></div>
+                <div class="max-w-screen-2xl mx-auto relative z-10">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                        <div class="max-w-3xl">
+                            <div class="inline-flex items-center gap-2 border border-white/20 px-3 py-1 rounded-full mb-8 bg-white/5 backdrop-blur-md">
+                                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                <span class="text-mono-sm tracking-widest text-white/80">SISTEMA ACTUALIZADO V.05.5</span>
+                            </div>
+                            <h1 class="text-huge font-bold mb-6 text-white leading-none">
+                                PRECISIÓN<br>VISUAL.
+                            </h1>
+                            <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-2xl">
+                                Experiencia de usuario perfeccionada. Navegación fluida y resultados claros.
+                            </p>
+                        </div>
+                        <div class="hidden md:block text-right">
+                            <div class="text-mono-sm text-gray-500 mb-2">BASE DE DATOS</div>
+                            <div class="text-5xl font-mono font-bold text-white mb-1">HARD</div>
+                            <div class="text-mono-sm text-red-400">MODE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-screen-2xl mx-auto p-4 md:p-8 fade-in" style="animation-delay: 0.2s;">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 border border-gray-200 mb-16">
+                    <div class="bg-off-paper p-6 md:p-8">
+                        <div class="text-mono-sm text-gray-500 mb-2">/ REACTIVOS</div>
+                        <div class="text-3xl font-bold">60+</div>
+                    </div>
+                    <div class="bg-off-paper p-6 md:p-8">
+                        <div class="text-mono-sm text-gray-500 mb-2">/ TEXTOS</div>
+                        <div class="text-3xl font-bold">09</div>
+                    </div>
+                    <div class="bg-off-paper p-6 md:p-8">
+                        <div class="text-mono-sm text-gray-500 mb-2">/ NIVEL</div>
+                        <div class="text-3xl font-bold">ALTO</div>
+                    </div>
+                    <div class="bg-off-paper p-6 md:p-8 bg-white">
+                        <div class="text-mono-sm text-gray-500 mb-2">/ MODO</div>
+                        <div class="text-3xl font-bold text-green-600">AUTO</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 mb-8">
+                    <span class="w-8 h-px bg-black"></span>
+                    <h3 class="text-mono-sm font-bold text-black">SELECCIONA TU DESAFÍO</h3>
+                </div>
+
+                <div class="space-y-4 pb-20" id="exam-list">
+                    <!-- Cards injected via JS -->
+                </div>
+
+                <footer class="mt-20 py-12 border-t border-gray-200 text-center">
+                    <p class="text-mono-sm text-gray-400">
+                        PÁGINA DESARROLLADA POR ESTUDIANDO ANDO SITIO DE APOYO AL ESTUDIANTE 2026<br>
+                        VERSIÓN DE SISTEMA V.05.5
+                    </p>
+                </footer>
+            </div>
+        </div>
+
+        <!-- EXAM VIEW -->
+        <div id="exam-view" class="hidden h-full flex flex-col md:flex-row relative bg-white w-full">
+            <!-- MOBILE TABS -->
+            <div class="mobile-only flex-none bg-off-paper border-b border-gray-300 z-20 w-full">
+                <div class="grid grid-cols-2 text-center text-mono-sm font-bold">
+                    <button onclick="app.switchMobileTab('text')" id="tab-text" class="py-4 border-r border-gray-300 bg-black text-white transition-colors">LECTURA</button>
+                    <button onclick="app.switchMobileTab('question')" id="tab-question" class="py-4 hover:bg-white transition-colors">PREGUNTA</button>
+                </div>
+            </div>
+
+            <!-- Left: Text Column -->
+            <div id="pane-text" class="flex-1 w-full md:w-1/2 overflow-y-auto custom-scroll bg-[#FAFAFA] border-r border-gray-200 relative min-h-0">
+                <div class="sticky top-0 bg-[#FAFAFA]/95 backdrop-blur px-6 py-4 z-10 border-b border-gray-200 flex justify-between items-center">
+                    <span class="text-mono-sm text-gray-500">/ DOCUMENTO FUENTE</span>
+                    <span id="reading-tag" class="text-mono-sm bg-gray-200 text-black px-2 py-1 font-bold"></span>
+                </div>
+                <div class="px-6 py-12 md:px-16 md:py-20 max-w-3xl mx-auto">
+                    <h2 id="reading-title" class="font-bold text-3xl md:text-4xl mb-10 leading-tight tracking-tight text-black"></h2>
+                    <div id="reading-content" class="reading-content font-serif text-lg md:text-xl leading-relaxed text-gray-800"></div>
+                    <div class="h-32"></div>
+                </div>
+            </div>
+
+            <!-- Right: Question Column -->
+            <div id="pane-question" class="flex-1 w-full md:w-1/2 flex flex-col bg-white mobile-hidden min-h-0">
+                <div class="h-1 w-full bg-gray-100 flex-none">
+                    <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
+                </div>
+                
+                <div class="flex-grow overflow-y-auto custom-scroll p-6 md:p-16 relative">
+                    <div class="max-w-xl mx-auto flex flex-col justify-start pt-4 pb-32">
+                        <div class="flex items-center justify-between border-b border-black mb-8 pb-2">
+                            <span class="text-mono-sm font-bold">REACTIVO</span>
+                            <span class="text-mono-sm font-bold"><span id="q-current">01</span> / 20</span>
+                        </div>
+                        <h3 id="question-text" class="text-xl md:text-2xl font-bold mb-12 leading-snug text-black"></h3>
+                        <div id="options-container" class="space-y-0"></div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="p-4 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 h-20">
+                    <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2 px-4 py-2">← ANTERIOR</button>
+                    <button onclick="app.switchMobileTab('text')" class="md:hidden text-mono-sm border border-gray-300 px-4 py-2 rounded hover:bg-gray-100">VER TEXTO</button>
+                    <div class="w-20 hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS VIEW (Button Placement Fixed) -->
+        <div id="results-view" class="hidden h-full overflow-y-auto custom-scroll bg-off-paper fade-in w-full">
+            <div class="max-w-5xl mx-auto p-4 md:p-16">
+                <!-- Main Card -->
+                <div class="bg-white border border-gray-200 shadow-sm mb-8">
+                    <div class="p-6 md:p-12 border-b border-gray-200">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8">
+                            <div>
+                                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-2">INFORME</h2>
+                                <p class="text-mono-sm text-gray-500">ESTUDIANDO ANDO V.05 // DIAGNÓSTICO</p>
+                            </div>
+                            <div class="mt-6 md:mt-0 text-right w-full md:w-auto flex justify-between md:block items-end border-t md:border-0 border-gray-100 pt-4 md:pt-0">
+                                <div class="text-mono-sm text-gray-400 md:hidden">CALIFICACIÓN</div>
+                                <div>
+                                    <div class="text-6xl md:text-7xl font-bold tabular-nums tracking-tighter leading-none" id="score-percent">0%</div>
+                                    <div class="text-mono-sm mt-2 font-bold bg-black text-white inline-block px-2 py-1 hidden md:inline-block">PUNTAJE GLOBAL</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center pt-4 md:pt-8">
+                            <div class="chart-wrapper w-40 h-40 md:w-48 md:h-48 flex-none">
+                                <canvas id="resultsChart"></canvas>
+                            </div>
+                            <div class="flex-grow w-full">
+                                <div class="text-mono-sm text-gray-400 mb-2">/ ANÁLISIS DE RENDIMIENTO</div>
+                                <p class="text-lg font-medium leading-relaxed mb-6 text-center md:text-left" id="score-feedback"></p>
+                                <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 border-t border-gray-100 pt-4">
+                                    <div class="text-center md:text-left">
+                                        <span class="block text-mono-sm text-gray-400">TIEMPO TOTAL</span>
+                                        <span id="res-time" class="font-bold text-black text-lg">00:00</span>
+                                    </div>
+                                    <div class="text-center md:text-left">
+                                        <span class="block text-mono-sm text-gray-400">VELOCIDAD</span>
+                                        <span id="res-pace" class="font-bold text-black text-lg">0s/preg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-12 bg-gray-50 border-b border-gray-200">
+                        <h3 class="text-mono-sm font-bold text-black mb-6">DESEMPEÑO POR ÁREA</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="category-stats"></div>
+                    </div>
+
+                    <div class="p-6 md:p-12 bg-white">
+                        <h3 class="text-mono-sm font-bold text-black mb-4">ESTRATEGIA DE MEJORA</h3>
+                        <div id="recommendation-box" class="p-6 border-l-4 border-black bg-gray-50"></div>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-mono-sm font-bold mb-6 border-b border-black pb-4">REVISIÓN TÉCNICA</h3>
+                    <div id="review-list" class="space-y-4 md:space-y-px md:bg-gray-200 md:border md:border-gray-200"></div>
+                </div>
+                
+                <!-- BUTTON PLACED AT THE VERY END OF CONTENT FLOW -->
+                <div class="pb-12 text-center">
+                    <button onclick="app.returnToDashboard()" class="w-full md:w-auto md:px-16 py-5 bg-black text-white hover:bg-gray-900 transition-colors text-mono-sm font-bold tracking-widest shadow-lg uppercase">
+                        Volver al Inicio
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- BASE DE DATOS (NIVEL AVANZADO / HARD MODE) ---
+        const db = {
+            exams: [
+                { id: 'exam_basic', title: 'ANÁLISIS FUNDAMENTAL', desc: 'Evaluación de vocabulario contextual y comprensión literal compleja.', time: '45 MIN', questions: 20, idx: '01' },
+                { id: 'exam_inter', title: 'INFERENCIA CRÍTICA', desc: 'Deducción de intenciones, tono e ideas implícitas.', time: '40 MIN', questions: 20, idx: '02' },
+                { id: 'exam_adv', title: 'SIMULACRO MAESTRO', desc: 'Nivel EXANI-II Superior. Textos densos y reactivos de síntesis.', time: '35 MIN', questions: 20, idx: '03' }
+            ],
+            readings: {
+                'r_neurop': { title: 'Neuroplasticidad', type: 'CIENCIA', content: `<p>Durante décadas, el dogma central de la neurología sostenía que el cerebro adulto era una estructura estática, incapaz de generar nuevas neuronas o modificar sus conexiones de manera significativa. Sin embargo, investigaciones recientes han derribado este mito, introduciendo el concepto de neuroplasticidad.</p><p>La neuroplasticidad se define como la capacidad del sistema nervioso para cambiar su estructura y su funcionamiento a lo largo de la vida, como reacción a la diversidad del entorno. Este proceso permite a las neuronas regenerarse tanto anatómica como funcionalmente y formar nuevas conexiones sinápticas. La plasticidad cerebral es la propiedad que emerge de la naturaleza y el funcionamiento de las neuronas cuando estas establecen comunicación, y que modula la percepción de los estímulos con el medio, tanto los que entran como los que salen.</p><p>Este descubrimiento tiene implicaciones profundas para la educación y la rehabilitación. Significa que el aprendizaje no es meramente la acumulación de datos, sino un proceso biológico que remodela físicamente el órgano del pensamiento. Así, habilidades perdidas por lesiones pueden ser, en ocasiones, recuperadas entrenando otras áreas del cerebro para que asuman nuevas funciones.</p>` },
+                'r_darkmatter': { title: 'Materia Oscura', type: 'ASTRONOMÍA', content: `<p>Al observar la rotación de las galaxias, los astrónomos se toparon con un problema aritmético fundamental: no había suficiente materia visible para mantener las estrellas en sus órbitas. Según las leyes de Newton, las estrellas en los bordes de las galaxias deberían salir despedidas al espacio. Sin embargo, permanecen unidas.</p><p>Para explicar esta discrepancia, se postuló la existencia de la "materia oscura", una sustancia hipotética que no emite ni refleja luz, pero que ejerce atracción gravitatoria. Se estima que constituye aproximadamente el 85% de la materia del universo. A diferencia de la materia ordinaria (bariones), la materia oscura no interactúa con la fuerza electromagnética, lo que la hace invisible a nuestros telescopios.</p><p>Su detección es, por tanto, indirecta. Sabemos que está ahí por sus efectos gravitacionales sobre la materia visible, la radiación y la estructura a gran escala del universo. Resolver este misterio no solo completaría nuestro modelo del cosmos, sino que podría redefinir nuestra comprensión de la física fundamental.</p>` },
+                'r_rulfo': { title: 'Ecos del Llano', type: 'LITERATURA', content: `<p>Vine a este pueblo porque me dijeron que acá vivía mi padre, un tal Pedro Páramo. Mi madre me lo dijo. Y yo le prometí que vendría a verlo en cuanto ella muriera. Le apreté sus manos en señal de que lo haría; pues ella estaba por morirse y yo en un plan de prometerlo todo. "No dejes de ir a visitarlo -me recomendó-. Se llama de este modo y de este otro. Estoy segura de que le dará gusto conocerte".</p><p>Entonces no pude hacer otra cosa que decirle que así lo haría, y de tanto decírselo se lo seguí diciendo aun después de que a mis manos les costó trabajo zafarse de sus manos muertas. Todavía antes me había dicho: "No vayas a pedirle nada. Exígele lo nuestro. Lo que estuvo obligado a darme y nunca me dio... El olvido en que nos tuvo, mi hijo, cóbraselo caro".</p><p>El calor aquí es sofocante. El aire pesa, como si estuviera hecho de plomo derretido. No se oyen pájaros, solo el zumbido constante de las moscas que parecen ser las únicas dueñas de estas ruinas.</p>` },
+                'r_poema': { title: 'Hombres Necios', type: 'ANÁLISIS', content: `<p>Hombres necios que acusáis<br>a la mujer sin razón,<br>sin ver que sois la ocasión<br>de lo mismo que culpáis:</p><p>si con ansia sin igual<br>solicitáis su desdén,<br>¿por qué queréis que obren bien<br>si las incitáis al mal?</p><p>En estas redondillas, Sor Juana Inés de la Cruz expone la hipocresía de la sociedad patriarcal del siglo XVII. Utiliza el retruécano y la antítesis para desnudar la contradicción masculina: condenar en la mujer el comportamiento que ellos mismos provocan. La "necedad" a la que alude no es falta de inteligencia, sino terquedad en el error moral.</p><p>El poema es un silogismo poético donde la voz lírica desmantela, estrofa a estrofa, el doble estándar moral. No es una súplica, es una acusación intelectualmente rigurosa.</p>` },
+                'r_redes': { title: 'Dictadura del Like', type: 'ARGUMENTATIVO', content: `<p>Vivimos en la era de la validación externa cuantificable. Las redes sociales han gamificado la interacción humana, convirtiendo la aprobación social en una métrica visible: el "like". Este mecanismo, aparentemente inocuo, ha alterado profundamente nuestra psicología y nuestra forma de relacionarnos.</p><p>El problema no es la tecnología en sí, sino el diseño conductual detrás de ella. Las plataformas están diseñadas para generar descargas de dopamina intermitentes, similares a las de las máquinas tragamonedas. Esto crea una adicción a la retroalimentación inmediata. La autoestima de los jóvenes, en particular, se ha vuelto dependiente de estos números.</p><p>Además, esta dinámica fomenta la homogeneización del pensamiento. Para maximizar los "likes", los usuarios tienden a publicar contenido que agrada a la mayoría, evitando opiniones controvertidas o matizadas. Se sacrifica la autenticidad en el altar de la popularidad algorítmica. Es urgente recuperar espacios de diálogo donde el valor de una idea no se mida por su viralidad, sino por su veracidad.</p>` },
+                'r_lectura': { title: 'Resistencia Lectora', type: 'ARGUMENTATIVO', content: `<p>La lectura profunda es un acto de resistencia. En un mundo dominado por la inmediatez y la fragmentación de la atención, sentarse a leer un texto largo y complejo se ha convertido en una actividad contracultural. El cerebro digital, habituado al escaneo rápido y al hipervínculo, está perdiendo la paciencia cognitiva necesaria para el análisis crítico.</p><p>Maryanne Wolf, neurocientífica cognitiva, advierte que si no ejercitamos los circuitos neuronales de la lectura profunda, estos se atrofian. No perdemos la capacidad de decodificar palabras, pero sí la capacidad de realizar inferencias complejas, de empatizar con perspectivas ajenas y de percibir la belleza estética del lenguaje.</p><p>Defender la lectura no es nostalgia por el papel; es defender nuestra capacidad de pensamiento crítico. Sin lectura profunda, somos más vulnerables a la manipulación, a las noticias falsas y a la simplificación demagógica de la realidad.</p>` }
+            },
+            questions: [
+                // --- EXAMEN 1 (01-20) ---
+                { id: 'q1', readingId: 'r_neurop', text: '¿Cuál es la implicación epistemológica fundamental del cambio de paradigma descrito en el texto?', opts: ['La neurología carecía de bases científicas antes del descubrimiento.', 'El cerebro humano posee un potencial adaptativo que trasciende su biología inicial.', 'El dogma estático era una mentira deliberada para frenar el avance educativo.', 'La regeneración neuronal ocurre independientemente del entorno del sujeto.'], ans: 1, expl: 'La neuroplasticidad implica que el cerebro no es fijo, sino que su potencial se expande y adapta, redefiniendo los límites biológicos preestablecidos.' },
+                { id: 'q2', readingId: 'r_neurop', text: 'En el contexto del aprendizaje, ¿cómo se reinterpreta el acto de "adquirir conocimiento"?', opts: ['Como una simple memorización de datos externos.', 'Como una reconfiguración física y funcional de la arquitectura cerebral.', 'Como un proceso puramente psicológico sin base orgánica.', 'Como una acumulación estática de información en el hipocampo.'], ans: 1, expl: 'El texto establece que aprender "remodela físicamente el órgano", pasando de un concepto abstracto a uno biológico-estructural.' },
+                { id: 'q3', readingId: 'r_neurop', text: 'La frase "modula la percepción de los estímulos" sugiere que la plasticidad:', opts: ['Actúa como un filtro pasivo de la información.', 'Determina activamente cómo el individuo interpreta y reacciona ante su realidad.', 'Solo afecta la entrada de datos, no la respuesta.', 'Es un mecanismo de defensa contra el entorno.'], ans: 1, expl: '"Modular" implica una regulación activa. La plasticidad no solo recibe, sino que ajusta y configura la interpretación de la realidad.' },
+                { id: 'q4', readingId: 'r_neurop', text: '¿Qué inferencia sobre la rehabilitación es válida basándose en la neuroplasticidad?', opts: ['Las áreas dañadas se regeneran espontáneamente sin intervención.', 'El entrenamiento cognitivo puede redirigir funciones a zonas cerebrales sanas.', 'La recuperación es imposible si la lesión ocurre en la adultez.', 'La cirugía es el único método para restaurar funciones perdidas.'], ans: 1, expl: 'El texto menciona que se pueden recuperar funciones "entrenando otras áreas", lo que implica una redistribución funcional (vicariedad).' },
+                { id: 'q5', readingId: 'r_neurop', text: 'El término "estática" en el primer párrafo connota una visión del cerebro como:', opts: ['Una entidad inmutable y predeterminada.', 'Una estructura sólida y resistente.', 'Un sistema en equilibrio perfecto.', 'Un órgano sin actividad eléctrica.'], ans: 0, expl: 'En este contexto, "estática" se opone a cambio/plasticidad, refiriéndose a la incapacidad de modificarse o evolucionar.' },
+                { id: 'q6', readingId: 'r_rulfo', text: 'La motivación del narrador para ir a Comala se caracteriza por una tensión entre:', opts: ['El amor filial y el odio al padre.', 'La voluntad propia y el mandato de una muerta.', 'La curiosidad turística y el miedo.', 'La avaricia y la pobreza.'], ans: 1, expl: 'El narrador dice "yo en un plan de prometerlo todo", sugiriendo que la promesa (mandato) pesó más que su voluntad real, creando una tensión fatalista.' },
+                { id: 'q7', readingId: 'r_rulfo', text: 'La instrucción "cóbraselo caro" transforma la búsqueda del padre en un acto de:', opts: ['Reconciliación familiar.', 'Reivindicación y justicia retributiva.', 'Interés económico puramente.', 'Curiosidad genealógica.'], ans: 1, expl: 'La madre no pide dinero por necesidad, sino como pago por "el olvido". Es una demanda de justicia emocional y retribución.' },
+                { id: 'q8', readingId: 'r_rulfo', text: 'La descripción sensorial del entorno ("aire de plomo", "sin pájaros") cumple la función literaria de:', opts: ['Establecer un escenario realista geográficamente.', 'Prefigurar la naturaleza muerta y opresiva del destino del protagonista.', 'Criticar la falta de ecología en el pueblo.', 'Adornar el texto con metáforas simples.'], ans: 1, expl: 'Es una "falacia patética" o ambientación psicológica; el entorno físico anticipa y refleja la muerte y la desolación espiritual de Comala.' },
+                { id: 'q9', readingId: 'r_rulfo', text: '¿Qué revela la frase "a mis manos les costó trabajo zafarse de sus manos muertas"?', opts: ['El rigor mortis físico de la madre.', 'La dificultad psicológica del narrador para liberarse de la influencia materna.', 'Que el narrador estaba atado con cuerdas.', 'El profundo amor que sentía por ella.'], ans: 1, expl: 'Es una metáfora de la atadura psicológica. Aunque ella ha muerto, su influencia (las manos) sigue sujetándolo y dirigiendo su destino.' },
+                { id: 'q10', readingId: 'r_rulfo', text: 'La figura de Pedro Páramo se introduce en el relato como:', opts: ['Un héroe ausente.', 'Una figura de autoridad benevolente.', 'El origen del rencor y el abandono.', 'Un simple nombre sin importancia.'], ans: 2, expl: 'Se le define por su ausencia ("el olvido en que nos tuvo"), estableciéndolo como el antagonista pasivo y causa del sufrimiento.' },
+                { id: 'q11', readingId: 'r_redes', text: 'El autor utiliza el término "gamificado" para argumentar que las interacciones sociales:', opts: ['Se han vuelto más divertidas y lúdicas.', 'Han sido estructuradas bajo sistemas de recompensa condicionada.', 'Son ahora juegos inofensivos sin consecuencias reales.', 'Requieren habilidades de videojuego.'], ans: 1, expl: '"Gamificar" aquí no es diversión, es la aplicación de mecánicas de juego (puntos/likes) para modificar el comportamiento mediante recompensas.' },
+                { id: 'q12', readingId: 'r_redes', text: 'La analogía con las "máquinas tragamonedas" sirve para ilustrar el concepto de:', opts: ['La pérdida de dinero en internet.', 'El refuerzo intermitente y la imprevisibilidad de la recompensa.', 'La suerte necesaria para ser viral.', 'El diseño colorido de las aplicaciones.'], ans: 1, expl: 'La adicción a las tragamonedas se basa en no saber cuándo llegará el premio (refuerzo intermitente), igual que esperar un like.' },
+                { id: 'q13', readingId: 'r_redes', text: '¿Cuál es la paradoja de la "validación externa cuantificable" según el texto?', opts: ['Que cuantos más likes tienes, más dinero ganas.', 'Que busca conexión social pero genera homogeneización y pérdida de identidad.', 'Que es una métrica exacta de la calidad humana.', 'Que permite medir el amor de forma objetiva.'], ans: 1, expl: 'Buscamos aprobación (conexión), pero para obtenerla sacrificamos nuestra autenticidad (identidad), homogeneizándonos.' },
+                { id: 'q14', readingId: 'r_redes', text: 'El texto sostiene que el problema no es la herramienta tecnológica, sino:', opts: ['La falta de batería de los dispositivos.', 'El diseño intencional que explota vulnerabilidades psicológicas.', 'La estupidez de los usuarios jóvenes.', 'La velocidad del internet.'], ans: 1, expl: 'Se enfoca en el "diseño conductual", implicando una intencionalidad de los creadores para manipular la psique humana.' },
+                { id: 'q15', readingId: 'r_redes', text: 'La frase "altar de la popularidad algorítmica" funciona como una metáfora de:', opts: ['La religiosidad moderna.', 'El sacrificio ritual de la autenticidad por visibilidad.', 'La adoración a la tecnología.', 'Un lugar físico donde se ponen los servidores.'], ans: 1, expl: 'Sugiere un culto donde se ofrenda lo más valioso (la verdad/autenticidad) a cambio del favor del dios (el algoritmo).' },
+                { id: 'q16', readingId: 'r_darkmatter', text: '¿Por qué la rotación galáctica representa una crisis para la física clásica en el texto?', opts: ['Porque las galaxias giran al revés.', 'Porque la masa visible es insuficiente para generar la gravedad necesaria que mantenga la cohesión.', 'Porque Newton no conocía las galaxias.', 'Porque las estrellas son demasiado pesadas.'], ans: 1, expl: 'Es un problema de "masa faltante". Sin materia extra, la fuerza centrífuga debería desintegrar la galaxia según las leyes conocidas.' },
+                { id: 'q17', readingId: 'r_darkmatter', text: 'La naturaleza "hipotética" de la materia oscura se debe a que:', opts: ['Es una invención sin pruebas.', 'Su existencia se infiere por efectos gravitatorios, no por observación directa.', 'Los científicos no se ponen de acuerdo.', 'Solo existe en la teoría de cuerdas.'], ans: 1, expl: 'No se ha "visto" (no interactúa con la luz), se deduce su existencia necesaria para explicar los movimientos observados.' },
+                { id: 'q18', readingId: 'r_darkmatter', text: 'La distinción principal entre materia oscura y materia ordinaria (bariones) radica en:', opts: ['Su peso.', 'Su ubicación en el universo.', 'Su interacción con la fuerza electromagnética.', 'Su color.'], ans: 2, expl: 'El texto especifica que la materia oscura no interactúa con la fuerza electromagnética (luz), a diferencia de la ordinaria.' },
+                { id: 'q19', readingId: 'r_darkmatter', text: 'Resolver el enigma de la materia oscura tendría una implicación:', opts: ['Meramente anecdótica para la astronomía.', 'Paradigmática, redefiniendo la comprensión de la física fundamental.', 'Económica, abaratando los viajes espaciales.', 'Política, otorgando poder a quien la encuentre.'], ans: 1, expl: 'El texto concluye que podría "redefinir nuestra comprensión de la física fundamental", indicando un cambio de paradigma científico.' },
+                { id: 'q20', readingId: 'r_darkmatter', text: '¿Cuál es la función del término "discrepancia" en el segundo párrafo?', opts: ['Señalar un error de cálculo de los astrónomos.', 'Resaltar la brecha entre la teoría física vigente y la observación empírica.', 'Indicar que las galaxias son diferentes entre sí.', 'Mostrar la enemistad entre físicos.'], ans: 1, expl: '"Discrepancia" refiere a la falta de concordancia entre lo que la teoría predecía (desintegración) y lo que se observa (cohesión).' },
+
+                // --- EXAMEN 2 (21-40) ---
+                { id: 'q21', readingId: 'r_lectura', text: 'Calificar la lectura profunda como "contracultural" implica que:', opts: ['Es una actividad ilegal.', 'Desafía los valores dominantes de velocidad y superficialidad de la era actual.', 'Solo la practican grupos rebeldes.', 'Es una moda pasajera.'], ans: 1, expl: 'La cultura dominante es la inmediatez; leer lento y profundo va en contra de esa corriente (contra-cultura).' },
+                { id: 'q22', readingId: 'r_lectura', text: 'El concepto de "atrofia" aplicado a los circuitos neuronales sugiere que la capacidad crítica:', opts: ['Es innata e inmutable.', 'Depende del ejercicio constante y puede perderse por desuso.', 'Mejora con la edad automáticamente.', 'No tiene relación con la biología.'], ans: 1, expl: 'La atrofia es biológica (como un músculo). Si no se usa la lectura profunda, la capacidad física del cerebro para analizar se debilita.' },
+                { id: 'q23', readingId: 'r_lectura', text: '¿Qué distingue cualitativamente al "cerebro digital" descrito en el texto?', opts: ['Es más inteligente y rápido.', 'Procesa información de manera lineal y profunda.', 'Prioriza el escaneo fragmentado sobre la inmersión analítica.', 'No puede leer en absoluto.'], ans: 2, expl: 'Se caracteriza por el "escaneo rápido" y la atención fragmentada, opuesto a la concentración sostenida.' },
+                { id: 'q24', readingId: 'r_lectura', text: 'La defensa de la lectura se plantea finalmente como una cuestión de:', opts: ['Preservación de la industria editorial.', 'Nostalgia romántica por el pasado.', 'Autodefensa intelectual ante la manipulación.', 'Estética y buen gusto.'], ans: 2, expl: 'El texto concluye que sin ella somos "vulnerables a la manipulación". Es una herramienta de supervivencia intelectual.' },
+                { id: 'q25', readingId: 'r_lectura', text: 'La "simplificación demagógica" prospera principalmente cuando:', opts: ['La gente lee demasiados libros.', 'El público carece de la paciencia cognitiva para analizar matices complejos.', 'Los políticos hablan mucho.', 'El internet es lento.'], ans: 1, expl: 'La demagogia usa respuestas simples. Si el cerebro no tolera la complejidad (falta paciencia), acepta la demagogia fácilmente.' },
+                { id: 'q26', readingId: 'r_poema', text: 'El uso del retruécano ("la que peca por la paga / el que paga por pecar") tiene una función:', opts: ['Puramente decorativa.', 'Argumentativa, para evidenciar la circularidad y corresponsabilidad del acto.', 'Cómica, para hacer reír al lector.', 'Confusa, para ocultar el mensaje.'], ans: 1, expl: 'Sor Juana usa la figura para mostrar cómo dos acciones opuestas son interdependientes, desnudando la lógica viciada de la acusación.' },
+                { id: 'q27', readingId: 'r_poema', text: 'La "necedad" intelectual denunciada por Sor Juana consiste en:', opts: ['Tener un bajo coeficiente intelectual.', 'La incapacidad de ver la contradicción lógica en el propio discurso.', 'No saber leer ni escribir.', 'Tratar mal a las mujeres por odio.'], ans: 1, expl: 'No es ignorancia, es ceguera lógica: acusar a alguien de algo que uno mismo provoca activamente.' },
+                { id: 'q28', readingId: 'r_poema', text: 'El poema funciona como un "silogismo" porque:', opts: ['Es corto y rima.', 'Utiliza premisas lógicas para demostrar la invalidez de la postura masculina.', 'Habla de filosofía griega.', 'No tiene sentimientos.'], ans: 1, expl: 'Estructura un argumento racional: Si A provoca B, y luego A condena B, entonces A es hipócrita (conclusión lógica).' },
+                { id: 'q29', readingId: 'r_poema', text: 'La tesis sociológica subyacente en el análisis es:', opts: ['Que los hombres y mujeres nunca se entenderán.', 'La existencia de un doble estándar moral institucionalizado en el siglo XVII.', 'Que el pecado es inevitable.', 'Que Sor Juana odiaba a los hombres.'], ans: 1, expl: 'Expone un sistema social (patriarcado) que aplica reglas morales diferentes según el género.' },
+                { id: 'q30', readingId: 'r_poema', text: 'El tono "acusatorio intelectualmente riguroso" implica que la voz lírica:', opts: ['Está gritando de rabia.', 'Apela a la emoción y la lástima.', 'Desmonta al oponente con la razón y no con el sentimiento.', 'Es fría y distante.'], ans: 2, expl: 'No pide piedad; exige coherencia. Usa la inteligencia como arma, no el sentimentalismo.' },
+                { id: 'q31', readingId: 'r_neurop', text: 'INFERENCIA: Si el dogma de la "estructura estática" fuese cierto, la educación de adultos sería:', opts: ['Mucho más efectiva.', 'Biológicamente irrelevante para modificar capacidades fundamentales.', 'La única etapa posible de aprendizaje.', 'Basada puramente en la intuición.'], ans: 1, expl: 'Si el cerebro no cambiara, enseñar a un adulto no podría mejorar sus capacidades estructurales, solo acumular datos superficiales.' },
+                { id: 'q32', readingId: 'r_neurop', text: 'SÍNTESIS: ¿Qué eje temático une a la neuroplasticidad con la teoría de la materia oscura?', opts: ['Ambos son descubrimientos médicos.', 'Ambos representan la caída de paradigmas científicos que se consideraban inmutables.', 'Ambos tratan sobre la invisibilidad de la materia.', 'No tienen relación alguna.'], ans: 1, expl: 'Ambos textos narran cómo una "verdad" establecida (cerebro estático / gravedad newtoniana simple) fue derribada por nueva evidencia compleja.' },
+                { id: 'q33', readingId: 'r_darkmatter', text: 'Si se confirmara que la gravedad funciona diferente a gran escala (sin materia oscura), esto implicaría:', opts: ['Que la materia oscura es real.', 'Que las leyes de Newton/Einstein requieren una modificación estructural.', 'Que las galaxias no existen.', 'Que los telescopios están rotos.'], ans: 1, expl: 'Sería una solución alternativa al problema: cambiar la fórmula de la gravedad en vez de añadir masa invisible.' },
+                { id: 'q34', readingId: 'r_rulfo', text: 'La atmósfera de Comala actúa en la narrativa como:', opts: ['Un mero telón de fondo.', 'Un personaje antagonista que oprime y predetermina el destino.', 'Un símbolo de esperanza y renacimiento.', 'Una crítica a la urbanización.'], ans: 1, expl: 'El ambiente tiene agencia; el calor y el silencio pesan y destruyen, no son pasivos.' },
+                { id: 'q35', readingId: 'r_rulfo', text: 'La relación madre-hijo en el texto se configura a través de:', opts: ['El diálogo abierto y democrático.', 'La imposición de una carga hereditaria de rencor.', 'El desapego emocional.', 'La alegría compartida.'], ans: 1, expl: 'Ella le transfiere su odio y su sed de justicia ("lo nuestro"), convirtiéndolo en un instrumento de su venganza póstuma.' },
+                { id: 'q36', readingId: 'r_redes', text: 'La "homogeneización" del pensamiento es una consecuencia directa de:', opts: ['La falta de educación de los usuarios.', 'El mecanismo de recompensa que penaliza la disidencia y premia el consenso.', 'La velocidad del internet.', 'El uso de imágenes en lugar de texto.'], ans: 1, expl: 'Si buscas likes, publicas lo que a la mayoría le gusta. La opinión impopular (disidente) no recibe dopamina, por lo que se extingue.' },
+                { id: 'q37', readingId: 'r_redes', text: 'El concepto de "apéndice de la herramienta" sugiere una inversión de roles donde:', opts: ['El humano pierde su agencia y autonomía frente al algoritmo.', 'La herramienta se vuelve biológica.', 'El humano se vuelve más poderoso.', 'La tecnología deja de funcionar.'], ans: 0, expl: 'Un apéndice es algo secundario y controlado. El humano pasa de ser el usuario a ser el usado.' },
+                { id: 'q38', readingId: 'r_lectura', text: 'La "paciencia cognitiva" es un prerrequisito para:', opts: ['Navegar rápido en redes sociales.', 'La decodificación de estructuras sintácticas y argumentativas complejas.', 'Ver videos cortos.', 'La multitarea.'], ans: 1, expl: 'Entender un texto denso requiere sostener la atención en el tiempo; sin paciencia, el proceso de análisis se rompe.' },
+                { id: 'q39', readingId: 'r_lectura', text: 'En el binomio "velocidad vs profundidad", el texto sugiere que:', opts: ['Son compatibles y simultáneos.', 'Son mutuamente excluyentes en la economía de la atención actual.', 'La velocidad lleva a la profundidad.', 'La profundidad es innecesaria.'], ans: 1, expl: 'El texto plantea una dicotomía: la inmediatez (velocidad) erosiona la capacidad de pausa necesaria para la profundidad.' },
+                { id: 'q40', readingId: 'r_poema', text: 'La estrategia discursiva de Sor Juana se basa en:', opts: ['La victimización.', 'El ataque ad hominem.', 'La reducción al absurdo de la postura contraria.', 'La súplica religiosa.'], ans: 2, expl: 'Muestra que la postura masculina es absurda e insostenible por sus propias contradicciones internas.' },
+
+                // --- EXAMEN 3 (41-60) ---
+                { id: 'q41', readingId: 'r_neurop', text: 'Desde una perspectiva discursiva, el texto de neuroplasticidad es:', opts: ['Una narración subjetiva de una experiencia médica.', 'Una exposición objetiva que contrasta un modelo obsoleto con uno vigente.', 'Un texto persuasivo para vender cursos de memoria.', 'Un poema sobre el cerebro.'], ans: 1, expl: 'Su estructura es: Presentación de Tesis Antigua -> Refutación -> Presentación de Nueva Evidencia -> Implicaciones.' },
+                { id: 'q42', readingId: 'r_darkmatter', text: 'La "invisibilidad electromagnética" de la materia oscura plantea un desafío metodológico porque:', opts: ['Impide el uso de telescopios tradicionales, obligando a la inferencia gravitacional.', 'Hace imposible cualquier tipo de estudio científico.', 'Demuestra que no existe.', 'Solo se puede ver de noche.'], ans: 0, expl: 'La astronomía tradicional usa luz (electromagnetismo). Si algo no emite luz, se requiere un cambio metodológico radical (observar efectos, no causas).' },
+                { id: 'q43', readingId: 'r_darkmatter', text: '¿Qué premisa científica fundamental se pone a prueba con la materia oscura?', opts: ['Que la Tierra es redonda.', 'Que lo visible equivale a la totalidad de lo existente.', 'Que el sol es el centro del universo.', 'Que el agua moja.'], ans: 1, expl: 'La física clásica asumía que si había masa, había luz/materia visible. La materia oscura rompe esa equivalencia.' },
+                { id: 'q44', readingId: 'r_rulfo', text: 'El uso de la primera persona ("Vine a este pueblo") otorga al relato un carácter:', opts: ['Objetivo y periodístico.', 'Testimonial y subjetivo, centrado en la experiencia interna.', 'Omnisciente y distante.', 'Científico.'], ans: 1, expl: 'Nos limita a la percepción del personaje, haciéndonos compartir su confusión y su carga emocional.' },
+                { id: 'q45', readingId: 'r_rulfo', text: 'La estructura temporal que mezcla el presente del viaje con el recuerdo de la promesa crea un efecto de:', opts: ['Claridad cronológica.', 'Fatalismo, donde el pasado dicta el presente.', 'Alegría y esperanza.', 'Desorden sin sentido.'], ans: 1, expl: 'El personaje avanza físicamente, pero su mente está anclada atrás. El pasado (la madre muerta) controla el presente.' },
+                { id: 'q46', readingId: 'r_poema', text: 'La pregunta "¿por qué queréis que obren bien si las incitáis al mal?" es retórica porque:', opts: ['Sor Juana no sabe la respuesta.', 'Busca información nueva.', 'Lleva implícita la respuesta y busca evidenciar la incoherencia del interlocutor.', 'Es un error de impresión.'], ans: 2, expl: 'No espera respuesta; la pregunta misma es la acusación. Obliga al oyente a reconocer su propia culpa.' },
+                { id: 'q47', readingId: 'r_redes', text: 'La tesis del texto sobre redes sociales podría resumirse como:', opts: ['Tecnofobia irracional.', 'Determinismo tecnológico: la arquitectura de la app moldea la psique humana.', 'Neutralidad de la red.', 'Evolución natural.'], ans: 1, expl: 'Sostiene que la forma en que está construida la tecnología (diseño conductual) determina el comportamiento del usuario.' },
+                { id: 'q48', readingId: 'r_lectura', text: 'La conexión entre "lectura profunda" y "ciudadanía" radica en:', opts: ['Que los libros son caros.', 'La capacidad de procesar argumentos complejos y resistir simplificaciones políticas.', 'Que leer es un requisito para votar.', 'Que los ciudadanos deben ser cultos por estética.'], ans: 1, expl: 'Una ciudadanía que no lee profundo es fácil de manipular con eslóganes simples (demagogia).' },
+                { id: 'q49', readingId: 'r_lectura', text: 'SÍNTESIS: ¿Qué peligro cognitivo comparten los textos de "Redes" y "Lectura"?', opts: ['El gasto excesivo de energía eléctrica.', 'La fragmentación de la atención y la pérdida de autonomía intelectual.', 'El sedentarismo físico.', 'El aislamiento social.'], ans: 1, expl: 'Ambos advierten que la tecnología digital fragmenta nuestra mente, haciéndonos dependientes de estímulos externos y menos capaces de pensar por cuenta propia.' },
+                { id: 'q50', readingId: 'r_neurop', text: 'Sinónimo contextual de "remodela" en "remodela físicamente el órgano":', opts: ['Decora.', 'Reestructura.', 'Destruye.', 'Pinta.'], ans: 1, expl: 'Implica un cambio estructural profundo y funcional, no superficial.' },
+                { id: 'q51', readingId: 'r_darkmatter', text: 'Si la materia oscura constituye el 85% del universo, entonces nuestra comprensión actual basada en lo visible es:', opts: ['Completa y perfecta.', 'Parcial y mayoritariamente ignorante de la realidad total.', 'Falsa e inútil.', 'Suficiente para todo.'], ans: 1, expl: 'Significa que la física estándar solo explica una fracción minoritaria (el 15%) de la realidad.' },
+                { id: 'q52', readingId: 'r_rulfo', text: 'La comparación "como si estuviera hecho de plomo derretido" apela al sentido del:', opts: ['Oído.', 'Tacto (sensación térmica y peso).', 'Gusto.', 'Olfato.'], ans: 1, expl: 'Evoca una sensación física opresiva: calor extremo y pesadez insoportable.' },
+                { id: 'q53', readingId: 'r_poema', text: 'El contexto cultural del "siglo XVII" es relevante porque:', opts: ['Fue una época de libertad femenina.', 'Era una sociedad estamental y patriarcal rígida, lo que da valor a la crítica de Sor Juana.', 'No había libros.', 'Todos eran poetas.'], ans: 1, expl: 'La crítica es valiente y radical precisamente porque ataca las bases de una sociedad extremadamente controladora y machista.' },
+                { id: 'q54', readingId: 'r_redes', text: 'La "validación externa" se vuelve patológica cuando:', opts: ['Es la única fuente de autoestima del individuo.', 'Se recibe de amigos.', 'Es ocasional.', 'Es privada.'], ans: 0, expl: 'El problema no es recibir validación, sino depender totalmente de ella para sentir valor propio.' },
+                { id: 'q55', readingId: 'r_lectura', text: 'El uso de la palabra "resistencia" politiza el acto de leer al convertirlo en:', opts: ['Un acto de guerra.', 'Una postura ética frente a la mercantilización de la atención.', 'Un partido político.', 'Una huelga.'], ans: 1, expl: 'Leer se vuelve una rebelión contra un sistema que quiere consumidores rápidos y distraídos.' },
+                { id: 'q56', readingId: 'r_neurop', text: 'La neuroplasticidad refuta el determinismo biológico porque:', opts: ['Prueba que los genes no importan.', 'Demuestra que la biología es un destino ineludible.', 'Muestra que la experiencia puede alterar la biología, otorgando agencia al sujeto.', 'Dice que todos somos iguales.'], ans: 2, expl: 'Si puedo cambiar mi cerebro con mis acciones, no estoy totalmente determinado por mi nacimiento.' },
+                { id: 'q57', readingId: 'r_rulfo', text: 'El viaje a Comala es, simbólicamente, un:', opts: ['Viaje de placer.', 'Descenso a los infiernos (katábasis).', 'Ascenso al cielo.', 'Paseo por el campo.'], ans: 1, expl: 'Bajar al calor, a un pueblo muerto, a enfrentar a un "padre terrible", es un arquetipo de descenso al inframundo.' },
+                { id: 'q58', readingId: 'r_darkmatter', text: 'El tono del texto sobre materia oscura es de:', opts: ['Certeza absoluta.', 'Incertidumbre científica constructiva.', 'Miedo irracional.', 'Burla.'], ans: 1, expl: 'Reconoce lo que no se sabe ("misterio", "hipotética") pero lo aborda con rigor lógico.' },
+                { id: 'q59', readingId: 'r_redes', text: 'La solución implícita al problema de las redes es:', opts: ['Tecnológica (mejores algoritmos).', 'Humanística (recuperar valores no cuantificables).', 'Legal (prohibirlas).', 'Económica (pagar por ellas).'], ans: 1, expl: 'Propone volver a la "veracidad" y "autenticidad", valores humanos que escapan a la métrica del like.' },
+                { id: 'q60', readingId: 'r_lectura', text: 'El "hipervínculo" fomenta la distracción porque:', opts: ['Es de color azul.', 'Invita constantemente a abandonar el hilo argumental actual por uno nuevo.', 'Es difícil de clicar.', 'Cuesta dinero.'], ans: 1, expl: 'Rompe la linealidad necesaria para el pensamiento profundo, ofreciendo fugas constantes de atención.' }
+            ],
+            structure: {
+                'exam_basic': Array.from({length: 20}, (_, i) => `q${i+1}`),
+                'exam_inter': Array.from({length: 20}, (_, i) => `q${i+21}`),
+                'exam_adv': Array.from({length: 20}, (_, i) => `q${i+41}`)
+            }
+        };
+
+        const app = {
+            state: {
+                currentExamId: null,
+                questionQueue: [],
+                currentIndex: 0,
+                answers: {},
+                timerSeconds: 0,
+                timerInterval: null,
+                mobileTab: 'question'
+            },
+
+            init: () => {
+                app.renderDashboard();
+            },
+
+            switchMobileTab: (tab) => {
+                app.state.mobileTab = tab;
+                const paneText = document.getElementById('pane-text');
+                const paneQuestion = document.getElementById('pane-question');
+                const btnText = document.getElementById('tab-text');
+                const btnQuestion = document.getElementById('tab-question');
+
+                if (tab === 'text') {
+                    paneText.classList.remove('mobile-hidden');
+                    paneQuestion.classList.add('mobile-hidden');
+                    btnText.classList.add('bg-black', 'text-white');
+                    btnText.classList.remove('bg-off-paper', 'text-black');
+                    btnText.classList.add('border-r', 'border-gray-300');
+                    btnQuestion.classList.remove('bg-black', 'text-white');
+                    btnQuestion.classList.add('bg-off-paper', 'text-black');
+                } else {
+                    paneText.classList.add('mobile-hidden');
+                    paneQuestion.classList.remove('mobile-hidden');
+                    btnQuestion.classList.add('bg-black', 'text-white');
+                    btnQuestion.classList.remove('bg-off-paper', 'text-black');
+                    btnText.classList.remove('bg-black', 'text-white');
+                    btnText.classList.add('bg-off-paper', 'text-black');
+                }
+            },
+
+            renderDashboard: () => {
+                const list = document.getElementById('exam-list');
+                list.innerHTML = db.exams.map((exam) => `
+                    <div class="group border border-gray-200 bg-white p-6 hover:border-black transition-all cursor-pointer flex flex-col md:flex-row justify-between md:items-center shadow-sm hover:shadow-md" onclick="app.startExam('${exam.id}')">
+                        <div class="flex items-start md:items-center gap-6">
+                            <span class="text-mono-sm font-bold bg-gray-100 text-black px-2 py-1">${exam.idx}</span>
+                            <div>
+                                <h3 class="text-xl font-bold group-hover:text-black transition-colors">${exam.title}</h3>
+                                <p class="text-sm text-gray-500 mt-1 max-w-md">${exam.desc}</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 md:mt-0 flex items-center gap-6 text-mono-sm">
+                            <span class="text-gray-400 font-bold">${exam.questions} REACTIVOS</span>
+                            <span class="text-gray-400 font-bold">${exam.time}</span>
+                            <span class="bg-black text-white px-6 py-3 font-bold group-hover:bg-gray-800 transition-colors">INICIAR</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                app.switchView('dashboard-view');
+                document.getElementById('exam-timer-display').classList.add('hidden');
+                document.getElementById('exit-btn').classList.add('hidden');
+            },
+
+            startExam: (examId) => {
+                app.state.currentExamId = examId;
+                app.state.answers = {};
+                app.state.currentIndex = 0;
+                app.state.timerSeconds = 0;
+                app.state.mobileTab = 'question';
+
+                const qIds = db.structure[examId];
+                app.state.questionQueue = qIds.map(id => {
+                    const q = db.questions.find(qx => qx.id === id);
+                    const r = db.readings[q.readingId];
+                    return { ...q, reading: r };
+                });
+
+                document.getElementById('q-current').innerText = '01';
+                
+                app.switchView('exam-view');
+                app.switchMobileTab('question');
+                document.getElementById('exam-timer-display').classList.remove('hidden');
+                document.getElementById('exit-btn').classList.remove('hidden');
+                
+                app.startTimer();
+                app.loadQuestion(0);
+            },
+
+            loadQuestion: (index) => {
+                const q = app.state.questionQueue[index];
+                const prevQ = index > 0 ? app.state.questionQueue[index - 1] : null;
+
+                if (!prevQ || prevQ.readingId !== q.readingId) {
+                    const contentDiv = document.getElementById('reading-content');
+                    contentDiv.style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('reading-title').innerText = q.reading.title;
+                        document.getElementById('reading-content').innerHTML = q.reading.content;
+                        document.getElementById('reading-tag').innerText = q.reading.type;
+                        contentDiv.style.opacity = '1';
+                        document.getElementById('pane-text').scrollTop = 0;
+                    }, 200);
+                }
+
+                document.getElementById('q-current').innerText = (index + 1).toString().padStart(2, '0');
+                document.getElementById('question-text').innerText = q.text;
+
+                const optsContainer = document.getElementById('options-container');
+                optsContainer.innerHTML = '';
+
+                q.opts.forEach((opt, i) => {
+                    const isSelected = app.state.answers[q.id] === i;
+                    const btn = document.createElement('div');
+                    btn.className = `
+                        w-full p-5 border border-gray-200 cursor-pointer transition-all text-left flex items-start gap-4 mb-3 hover:border-black
+                        ${isSelected ? 'bg-black text-white border-black' : 'bg-white text-black'}
+                    `;
+                    btn.onclick = () => app.selectAnswer(index, i);
+                    
+                    btn.innerHTML = `
+                        <div class="flex-none text-mono-sm mt-1 font-bold ${isSelected ? 'text-white' : 'text-gray-400'}">[${String.fromCharCode(65+i)}]</div>
+                        <span class="text-sm md:text-base font-medium leading-relaxed">${opt}</span>
+                    `;
+                    optsContainer.appendChild(btn);
+                });
+
+                const progress = ((index + 1) / app.state.questionQueue.length) * 100;
+                document.getElementById('progress-bar').style.width = `${progress}%`;
+
+                document.getElementById('btn-prev').disabled = index === 0;
+                document.getElementById('btn-prev').style.opacity = index === 0 ? '0.3' : '1';
+            },
+
+            selectAnswer: (qIndex, optIndex) => {
+                const q = app.state.questionQueue[qIndex];
+                app.state.answers[q.id] = optIndex;
+                
+                app.loadQuestion(qIndex); 
+
+                setTimeout(() => {
+                    if (qIndex < app.state.questionQueue.length - 1) {
+                        app.nextQuestion();
+                    } else {
+                        app.finishExam();
+                    }
+                }, 300);
+            },
+
+            prevQuestion: () => {
+                if (app.state.currentIndex > 0) {
+                    app.state.currentIndex--;
+                    app.loadQuestion(app.state.currentIndex);
+                }
+            },
+
+            nextQuestion: () => {
+                if (app.state.currentIndex < app.state.questionQueue.length - 1) {
+                    app.state.currentIndex++;
+                    app.loadQuestion(app.state.currentIndex);
+                    if (window.innerWidth < 768) app.switchMobileTab('question');
+                }
+            },
+
+            finishExam: () => {
+                clearInterval(app.state.timerInterval);
+                app.calculateResults();
+            },
+
+            calculateResults: () => {
+                let correct = 0;
+                const total = app.state.questionQueue.length;
+                
+                const categories = {
+                    'CIENTÍFICO': { total: 0, correct: 0 },
+                    'LITERARIO': { total: 0, correct: 0 },
+                    'ARGUMENTATIVO': { total: 0, correct: 0 }
+                };
+
+                const mapType = (type) => {
+                    if(type.includes('CIENCIA') || type.includes('ASTRONOMÍA')) return 'CIENTÍFICO';
+                    if(type.includes('LITERATURA') || type.includes('ANÁLISIS')) return 'LITERARIO';
+                    return 'ARGUMENTATIVO';
+                };
+
+                const reviewList = document.getElementById('review-list');
+                reviewList.innerHTML = '';
+
+                app.state.questionQueue.forEach((q, i) => {
+                    const userAns = app.state.answers[q.id];
+                    const isCorrect = userAns === q.ans;
+                    if (isCorrect) correct++;
+
+                    const cat = mapType(q.reading.type);
+                    if(categories[cat]) {
+                        categories[cat].total++;
+                        if(isCorrect) categories[cat].correct++;
+                    }
+
+                    const item = document.createElement('div');
+                    item.className = `p-5 md:p-6 bg-white ${isCorrect ? '' : 'border-l-4 border-red-500'} mb-4 md:mb-0 shadow-sm md:shadow-none`;
+                    item.innerHTML = `
+                        <div class="flex flex-row justify-between items-center mb-4">
+                            <span class="text-mono-sm font-bold text-gray-400">REACTIVO ${(i + 1).toString().padStart(2, '0')}</span>
+                            <span class="text-mono-sm font-bold ${isCorrect ? 'text-green-600 bg-green-50 px-2 py-1' : 'text-red-600 bg-red-50 px-2 py-1'}">
+                                ${isCorrect ? 'CORRECTA' : 'INCORRECTA'}
+                            </span>
+                        </div>
+                        <p class="text-base md:text-lg font-bold mb-5 text-black leading-snug">${q.text}</p>
+                        
+                        <div class="flex flex-col gap-4 mb-5">
+                            <div class="bg-gray-50 p-4 border-l-2 border-gray-400">
+                                <span class="block text-mono-sm text-gray-400 mb-1">TU RESPUESTA</span>
+                                <span class="font-bold text-sm md:text-base text-black block leading-snug">${userAns !== undefined ? q.opts[userAns] : '---'}</span>
+                            </div>
+                            ${!isCorrect ? `
+                            <div class="bg-black text-white p-4 border-l-2 border-gray-600">
+                                <span class="block text-mono-sm text-gray-400 mb-1">RESPUESTA CORRECTA</span>
+                                <span class="font-bold text-sm md:text-base block leading-snug">${q.opts[q.ans]}</span>
+                            </div>` : ''}
+                        </div>
+                        
+                        <div class="bg-off-paper p-4 text-xs md:text-sm text-gray-600 font-medium leading-relaxed border border-gray-200">
+                            <span class="text-mono-sm text-black block mb-1">JUSTIFICACIÓN:</span>
+                            ${q.expl}
+                        </div>
+                    `;
+                    reviewList.appendChild(item);
+                });
+
+                const percentage = Math.round((correct / total) * 100);
+                document.getElementById('score-percent').innerText = `${percentage}%`;
+                
+                const formatTime = (s) => {
+                    const m = Math.floor(s/60).toString().padStart(2,'0');
+                    const sec = (s%60).toString().padStart(2,'0');
+                    return `${m}:${sec}`;
+                };
+                document.getElementById('res-time').innerText = formatTime(app.state.timerSeconds);
+                
+                const pace = Math.round(app.state.timerSeconds / total);
+                document.getElementById('res-pace').innerText = `${pace}s/preg`;
+
+                let feedback = "";
+                if (percentage >= 90) feedback = "DOMINIO TOTAL. NIVEL EXPERTO ALCANZADO.";
+                else if (percentage >= 70) feedback = "BUEN RENDIMIENTO. AFINA DETALLES INFERENCIALES.";
+                else feedback = "EL NIVEL ES ALTO. NO TE DESANIMES Y REVISA LAS JUSTIFICACIONES.";
+                document.getElementById('score-feedback').innerText = feedback;
+
+                const catContainer = document.getElementById('category-stats');
+                catContainer.innerHTML = '';
+                let lowestCat = null;
+                let lowestScore = 101;
+
+                Object.keys(categories).forEach(key => {
+                    const data = categories[key];
+                    if(data.total === 0) return;
+                    
+                    const score = Math.round((data.correct / data.total) * 100);
+                    if(score < lowestScore) { lowestScore = score; lowestCat = key; }
+
+                    catContainer.innerHTML += `
+                        <div>
+                            <div class="flex justify-between text-mono-sm font-bold mb-2">
+                                <span>${key}</span>
+                                <span>${score}%</span>
+                            </div>
+                            <div class="h-2 w-full bg-gray-200">
+                                <div class="h-full bg-black" style="width: ${score}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const tips = {
+                    'CIENTÍFICO': "Analiza la diferencia entre causalidad y correlación. Identifica hipótesis vs hechos.",
+                    'LITERARIO': "Céntrate en el lenguaje figurado y la intención psicológica de los personajes.",
+                    'ARGUMENTATIVO': "Distingue la tesis central de los argumentos secundarios. Busca falacias lógicas."
+                };
+                
+                document.getElementById('recommendation-box').innerHTML = `
+                    <p class="font-bold text-lg mb-2">FOCO DE ESTUDIO: ${lowestCat || 'GENERAL'}</p>
+                    <p class="text-gray-600">${lowestCat ? tips[lowestCat] : "Mantén la concentración y lee entrelíneas."}</p>
+                `;
+
+                app.renderChart(correct, total - correct);
+                app.switchView('results-view');
+                document.getElementById('exam-timer-display').classList.add('hidden');
+                document.getElementById('exit-btn').classList.add('hidden');
+            },
+
+            renderChart: (correct, incorrect) => {
+                const ctx = document.getElementById('resultsChart').getContext('2d');
+                if (window.myChart) window.myChart.destroy();
+                
+                window.myChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['ACIERTOS', 'ERRORES'],
+                        datasets: [{
+                            data: [correct, incorrect],
+                            backgroundColor: ['#000000', '#E5E5E5'],
+                            borderWidth: 0,
+                            hoverOffset: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '85%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#000',
+                                titleFont: { family: 'JetBrains Mono' },
+                                bodyFont: { family: 'Inter' },
+                                padding: 16,
+                                cornerRadius: 0,
+                                displayColors: false
+                            }
+                        }
+                    }
+                });
+            },
+
+            startTimer: () => {
+                app.state.timerInterval = setInterval(() => {
+                    app.state.timerSeconds++;
+                    const m = Math.floor(app.state.timerSeconds / 60).toString().padStart(2, '0');
+                    const s = (app.state.timerSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById('timer').innerText = `${m}:${s}`;
+                }, 1000);
+            },
+
+            switchView: (viewId) => {
+                ['dashboard-view', 'exam-view', 'results-view'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                document.getElementById(viewId).classList.remove('hidden');
+            },
+
+            returnToDashboard: () => {
+                if (app.state.currentExamId && !document.getElementById('results-view').classList.contains('hidden') === false) {
+                    if (!confirm("¿FINALIZAR SESIÓN ACTUAL?")) return;
+                }
+                clearInterval(app.state.timerInterval);
+                app.renderDashboard();
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', app.init);
+    </script>
+</body>
+</html>
