@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EstudiandoAndo | V.05.1 Hard Mode</title>
+    <title>EstudiandoAndo | V.05.2 Mobile Fix</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&family=Charter:wght@400;700&display=swap" rel="stylesheet">
@@ -27,13 +27,23 @@
                     },
                     backgroundImage: {
                         'hero-gradient': 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)',
+                    },
+                    screens: {
+                        'tall': { 'raw': '(min-height: 800px)' },
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #F2F2F2; color: #050505; -webkit-font-smoothing: antialiased; }
+        /* Fix for mobile browser bars (Dynamic Viewport Height) */
+        body { 
+            background-color: #F2F2F2; 
+            color: #050505; 
+            -webkit-font-smoothing: antialiased; 
+            height: 100vh; /* Fallback */
+            height: 100dvh; 
+        }
         
         .text-huge { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.9; letter-spacing: -0.04em; }
         .text-mono-sm { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
@@ -52,7 +62,7 @@
         }
     </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden font-sans bg-off-paper selection:bg-black selection:text-white">
+<body class="flex flex-col overflow-hidden font-sans bg-off-paper selection:bg-black selection:text-white">
 
     <!-- Header -->
     <header class="h-16 flex-none z-50 sticky top-0 bg-white/90 backdrop-blur border-b border-off-black/5">
@@ -61,7 +71,7 @@
                 <div class="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-lg group-hover:bg-gray-800 transition-colors">EA</div>
                 <div class="flex flex-col justify-center">
                     <span class="font-bold text-xs tracking-tight leading-none">ESTUDIANDO ANDO</span>
-                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">NIVEL AVANZADO</span>
+                    <span class="text-[9px] font-mono text-gray-500 mt-0.5">MOBILE FIX V.05.2</span>
                 </div>
             </div>
             
@@ -88,14 +98,14 @@
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
                         <div class="max-w-3xl">
                             <div class="inline-flex items-center gap-2 border border-white/20 px-3 py-1 rounded-full mb-8 bg-white/5 backdrop-blur-md">
-                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                                <span class="text-mono-sm tracking-widest text-white/80">DIFICULTAD AUMENTADA V.05.1</span>
+                                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                <span class="text-mono-sm tracking-widest text-white/80">SISTEMA OPTIMIZADO V.05.2</span>
                             </div>
                             <h1 class="text-huge font-bold mb-6 text-white leading-none">
-                                DOMINIO<br>COGNITIVO.
+                                PRECISIÓN<br>MÓVIL.
                             </h1>
                             <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-2xl">
-                                Hemos recalibrado el algoritmo. Las preguntas ahora exigen inferencia profunda, análisis crítico y síntesis. Si puedes aprobar aquí, el examen real será sencillo.
+                                Hemos recalibrado el algoritmo y la interfaz. Ahora la experiencia es fluida y completa en cualquier dispositivo.
                             </p>
                         </div>
                         <div class="hidden md:block text-right">
@@ -139,7 +149,7 @@
                 <footer class="mt-20 py-12 border-t border-gray-200 text-center">
                     <p class="text-mono-sm text-gray-400">
                         PÁGINA DESARROLLADA POR ESTUDIANDO ANDO SITIO DE APOYO AL ESTUDIANTE 2026<br>
-                        VERSIÓN DE SISTEMA V.05.1 (HARD MODE)
+                        VERSIÓN DE SISTEMA V.05.2 (MOBILE FIX)
                     </p>
                 </footer>
             </div>
@@ -179,8 +189,9 @@
                     <div id="progress-bar" class="h-full bg-black transition-all duration-300 w-0"></div>
                 </div>
                 
+                <!-- FIX: Changed justify-center to justify-start and added more padding for safe scrolling -->
                 <div class="flex-grow overflow-y-auto custom-scroll p-6 md:p-16 relative">
-                    <div class="max-w-xl mx-auto min-h-full flex flex-col justify-center pb-12">
+                    <div class="max-w-xl mx-auto min-h-full flex flex-col justify-start md:justify-center pt-8 pb-20 md:py-12">
                         <div class="flex items-center justify-between border-b border-black mb-8 pb-2">
                             <span class="text-mono-sm font-bold">REACTIVO</span>
                             <span class="text-mono-sm font-bold"><span id="q-current">01</span> / 20</span>
@@ -191,11 +202,13 @@
                         <div id="options-container" class="space-y-0">
                             <!-- Options -->
                         </div>
+                        <!-- Spacer element for extra safe scrolling on mobile -->
+                        <div class="h-12 md:hidden"></div>
                     </div>
                 </div>
 
                 <!-- Navigation Minimalista -->
-                <div class="p-6 md:p-8 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10">
+                <div class="p-6 md:p-8 border-t border-gray-100 bg-white flex justify-between items-center flex-none z-10 safe-area-pb">
                     <button onclick="app.prevQuestion()" id="btn-prev" class="text-mono-sm font-bold text-gray-400 hover:text-black transition-colors flex items-center gap-2">
                         ← ANTERIOR
                     </button>
@@ -265,7 +278,7 @@
                     </div>
                 </div>
                 
-                <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 flex justify-center md:static md:bg-transparent md:border-0 md:p-0">
+                <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 flex justify-center md:static md:bg-transparent md:border-0 md:p-0 z-50">
                     <button onclick="app.returnToDashboard()" class="w-full md:w-auto md:px-12 py-4 bg-black text-white hover:bg-gray-900 transition-colors text-mono-sm font-bold tracking-widest shadow-lg">
                         VOLVER AL INICIO
                     </button>
@@ -277,7 +290,6 @@
 
     <script>
         // --- BASE DE DATOS (NIVEL AVANZADO / HARD MODE) ---
-        // Preguntas reescritas para exigir inferencia, síntesis y evaluación.
         const db = {
             exams: [
                 {
@@ -344,19 +356,16 @@
                 { id: 'q3', readingId: 'r_neurop', text: 'La frase "modula la percepción de los estímulos" sugiere que la plasticidad:', opts: ['Actúa como un filtro pasivo de la información.', 'Determina activamente cómo el individuo interpreta y reacciona ante su realidad.', 'Solo afecta la entrada de datos, no la respuesta.', 'Es un mecanismo de defensa contra el entorno.'], ans: 1, expl: '"Modular" implica una regulación activa. La plasticidad no solo recibe, sino que ajusta y configura la interpretación de la realidad.' },
                 { id: 'q4', readingId: 'r_neurop', text: '¿Qué inferencia sobre la rehabilitación es válida basándose en la neuroplasticidad?', opts: ['Las áreas dañadas se regeneran espontáneamente sin intervención.', 'El entrenamiento cognitivo puede redirigir funciones a zonas cerebrales sanas.', 'La recuperación es imposible si la lesión ocurre en la adultez.', 'La cirugía es el único método para restaurar funciones perdidas.'], ans: 1, expl: 'El texto menciona que se pueden recuperar funciones "entrenando otras áreas", lo que implica una redistribución funcional (vicariedad).' },
                 { id: 'q5', readingId: 'r_neurop', text: 'El término "estática" en el primer párrafo connota una visión del cerebro como:', opts: ['Una entidad inmutable y predeterminada.', 'Una estructura sólida y resistente.', 'Un sistema en equilibrio perfecto.', 'Un órgano sin actividad eléctrica.'], ans: 0, expl: 'En este contexto, "estática" se opone a cambio/plasticidad, refiriéndose a la incapacidad de modificarse o evolucionar.' },
-                
                 { id: 'q6', readingId: 'r_rulfo', text: 'La motivación del narrador para ir a Comala se caracteriza por una tensión entre:', opts: ['El amor filial y el odio al padre.', 'La voluntad propia y el mandato de una muerta.', 'La curiosidad turística y el miedo.', 'La avaricia y la pobreza.'], ans: 1, expl: 'El narrador dice "yo en un plan de prometerlo todo", sugiriendo que la promesa (mandato) pesó más que su voluntad real, creando una tensión fatalista.' },
                 { id: 'q7', readingId: 'r_rulfo', text: 'La instrucción "cóbraselo caro" transforma la búsqueda del padre en un acto de:', opts: ['Reconciliación familiar.', 'Reivindicación y justicia retributiva.', 'Interés económico puramente.', 'Curiosidad genealógica.'], ans: 1, expl: 'La madre no pide dinero por necesidad, sino como pago por "el olvido". Es una demanda de justicia emocional y retribución.' },
                 { id: 'q8', readingId: 'r_rulfo', text: 'La descripción sensorial del entorno ("aire de plomo", "sin pájaros") cumple la función literaria de:', opts: ['Establecer un escenario realista geográficamente.', 'Prefigurar la naturaleza muerta y opresiva del destino del protagonista.', 'Criticar la falta de ecología en el pueblo.', 'Adornar el texto con metáforas simples.'], ans: 1, expl: 'Es una "falacia patética" o ambientación psicológica; el entorno físico anticipa y refleja la muerte y la desolación espiritual de Comala.' },
                 { id: 'q9', readingId: 'r_rulfo', text: '¿Qué revela la frase "a mis manos les costó trabajo zafarse de sus manos muertas"?', opts: ['El rigor mortis físico de la madre.', 'La dificultad psicológica del narrador para liberarse de la influencia materna.', 'Que el narrador estaba atado con cuerdas.', 'El profundo amor que sentía por ella.'], ans: 1, expl: 'Es una metáfora de la atadura psicológica. Aunque ella ha muerto, su influencia (las manos) sigue sujetándolo y dirigiendo su destino.' },
                 { id: 'q10', readingId: 'r_rulfo', text: 'La figura de Pedro Páramo se introduce en el relato como:', opts: ['Un héroe ausente.', 'Una figura de autoridad benevolente.', 'El origen del rencor y el abandono.', 'Un simple nombre sin importancia.'], ans: 2, expl: 'Se le define por su ausencia ("el olvido en que nos tuvo"), estableciéndolo como el antagonista pasivo y causa del sufrimiento.' },
-
                 { id: 'q11', readingId: 'r_redes', text: 'El autor utiliza el término "gamificado" para argumentar que las interacciones sociales:', opts: ['Se han vuelto más divertidas y lúdicas.', 'Han sido estructuradas bajo sistemas de recompensa condicionada.', 'Son ahora juegos inofensivos sin consecuencias reales.', 'Requieren habilidades de videojuego.'], ans: 1, expl: '"Gamificar" aquí no es diversión, es la aplicación de mecánicas de juego (puntos/likes) para modificar el comportamiento mediante recompensas.' },
                 { id: 'q12', readingId: 'r_redes', text: 'La analogía con las "máquinas tragamonedas" sirve para ilustrar el concepto de:', opts: ['La pérdida de dinero en internet.', 'El refuerzo intermitente y la imprevisibilidad de la recompensa.', 'La suerte necesaria para ser viral.', 'El diseño colorido de las aplicaciones.'], ans: 1, expl: 'La adicción a las tragamonedas se basa en no saber cuándo llegará el premio (refuerzo intermitente), igual que esperar un like.' },
                 { id: 'q13', readingId: 'r_redes', text: '¿Cuál es la paradoja de la "validación externa cuantificable" según el texto?', opts: ['Que cuantos más likes tienes, más dinero ganas.', 'Que busca conexión social pero genera homogeneización y pérdida de identidad.', 'Que es una métrica exacta de la calidad humana.', 'Que permite medir el amor de forma objetiva.'], ans: 1, expl: 'Buscamos aprobación (conexión), pero para obtenerla sacrificamos nuestra autenticidad (identidad), homogeneizándonos.' },
                 { id: 'q14', readingId: 'r_redes', text: 'El texto sostiene que el problema no es la herramienta tecnológica, sino:', opts: ['La falta de batería de los dispositivos.', 'El diseño intencional que explota vulnerabilidades psicológicas.', 'La estupidez de los usuarios jóvenes.', 'La velocidad del internet.'], ans: 1, expl: 'Se enfoca en el "diseño conductual", implicando una intencionalidad de los creadores para manipular la psique humana.' },
                 { id: 'q15', readingId: 'r_redes', text: 'La frase "altar de la popularidad algorítmica" funciona como una metáfora de:', opts: ['La religiosidad moderna.', 'El sacrificio ritual de la autenticidad por visibilidad.', 'La adoración a la tecnología.', 'Un lugar físico donde se ponen los servidores.'], ans: 1, expl: 'Sugiere un culto donde se ofrenda lo más valioso (la verdad/autenticidad) a cambio del favor del dios (el algoritmo).' },
-
                 { id: 'q16', readingId: 'r_darkmatter', text: '¿Por qué la rotación galáctica representa una crisis para la física clásica en el texto?', opts: ['Porque las galaxias giran al revés.', 'Porque la masa visible es insuficiente para generar la gravedad necesaria que mantenga la cohesión.', 'Porque Newton no conocía las galaxias.', 'Porque las estrellas son demasiado pesadas.'], ans: 1, expl: 'Es un problema de "masa faltante". Sin materia extra, la fuerza centrífuga debería desintegrar la galaxia según las leyes conocidas.' },
                 { id: 'q17', readingId: 'r_darkmatter', text: 'La naturaleza "hipotética" de la materia oscura se debe a que:', opts: ['Es una invención sin pruebas.', 'Su existencia se infiere por efectos gravitatorios, no por observación directa.', 'Los científicos no se ponen de acuerdo.', 'Solo existe en la teoría de cuerdas.'], ans: 1, expl: 'No se ha "visto" (no interactúa con la luz), se deduce su existencia necesaria para explicar los movimientos observados.' },
                 { id: 'q18', readingId: 'r_darkmatter', text: 'La distinción principal entre materia oscura y materia ordinaria (bariones) radica en:', opts: ['Su peso.', 'Su ubicación en el universo.', 'Su interacción con la fuerza electromagnética.', 'Su color.'], ans: 2, expl: 'El texto especifica que la materia oscura no interactúa con la fuerza electromagnética (luz), a diferencia de la ordinaria.' },
@@ -369,13 +378,11 @@
                 { id: 'q23', readingId: 'r_lectura', text: '¿Qué distingue cualitativamente al "cerebro digital" descrito en el texto?', opts: ['Es más inteligente y rápido.', 'Procesa información de manera lineal y profunda.', 'Prioriza el escaneo fragmentado sobre la inmersión analítica.', 'No puede leer en absoluto.'], ans: 2, expl: 'Se caracteriza por el "escaneo rápido" y la atención fragmentada, opuesto a la concentración sostenida.' },
                 { id: 'q24', readingId: 'r_lectura', text: 'La defensa de la lectura se plantea finalmente como una cuestión de:', opts: ['Preservación de la industria editorial.', 'Nostalgia romántica por el pasado.', 'Autodefensa intelectual ante la manipulación.', 'Estética y buen gusto.'], ans: 2, expl: 'El texto concluye que sin ella somos "vulnerables a la manipulación". Es una herramienta de supervivencia intelectual.' },
                 { id: 'q25', readingId: 'r_lectura', text: 'La "simplificación demagógica" prospera principalmente cuando:', opts: ['La gente lee demasiados libros.', 'El público carece de la paciencia cognitiva para analizar matices complejos.', 'Los políticos hablan mucho.', 'El internet es lento.'], ans: 1, expl: 'La demagogia usa respuestas simples. Si el cerebro no tolera la complejidad (falta paciencia), acepta la demagogia fácilmente.' },
-                
                 { id: 'q26', readingId: 'r_poema', text: 'El uso del retruécano ("la que peca por la paga / el que paga por pecar") tiene una función:', opts: ['Puramente decorativa.', 'Argumentativa, para evidenciar la circularidad y corresponsabilidad del acto.', 'Cómica, para hacer reír al lector.', 'Confusa, para ocultar el mensaje.'], ans: 1, expl: 'Sor Juana usa la figura para mostrar cómo dos acciones opuestas son interdependientes, desnudando la lógica viciada de la acusación.' },
                 { id: 'q27', readingId: 'r_poema', text: 'La "necedad" intelectual denunciada por Sor Juana consiste en:', opts: ['Tener un bajo coeficiente intelectual.', 'La incapacidad de ver la contradicción lógica en el propio discurso.', 'No saber leer ni escribir.', 'Tratar mal a las mujeres por odio.'], ans: 1, expl: 'No es ignorancia, es ceguera lógica: acusar a alguien de algo que uno mismo provoca activamente.' },
                 { id: 'q28', readingId: 'r_poema', text: 'El poema funciona como un "silogismo" porque:', opts: ['Es corto y rima.', 'Utiliza premisas lógicas para demostrar la invalidez de la postura masculina.', 'Habla de filosofía griega.', 'No tiene sentimientos.'], ans: 1, expl: 'Estructura un argumento racional: Si A provoca B, y luego A condena B, entonces A es hipócrita (conclusión lógica).' },
                 { id: 'q29', readingId: 'r_poema', text: 'La tesis sociológica subyacente en el análisis es:', opts: ['Que los hombres y mujeres nunca se entenderán.', 'La existencia de un doble estándar moral institucionalizado en el siglo XVII.', 'Que el pecado es inevitable.', 'Que Sor Juana odiaba a los hombres.'], ans: 1, expl: 'Expone un sistema social (patriarcado) que aplica reglas morales diferentes según el género.' },
                 { id: 'q30', readingId: 'r_poema', text: 'El tono "acusatorio intelectualmente riguroso" implica que la voz lírica:', opts: ['Está gritando de rabia.', 'Apela a la emoción y la lástima.', 'Desmonta al oponente con la razón y no con el sentimiento.', 'Es fría y distante.'], ans: 2, expl: 'No pide piedad; exige coherencia. Usa la inteligencia como arma, no el sentimentalismo.' },
-
                 { id: 'q31', readingId: 'r_neurop', text: 'INFERENCIA: Si el dogma de la "estructura estática" fuese cierto, la educación de adultos sería:', opts: ['Mucho más efectiva.', 'Biológicamente irrelevante para modificar capacidades fundamentales.', 'La única etapa posible de aprendizaje.', 'Basada puramente en la intuición.'], ans: 1, expl: 'Si el cerebro no cambiara, enseñar a un adulto no podría mejorar sus capacidades estructurales, solo acumular datos superficiales.' },
                 { id: 'q32', readingId: 'r_neurop', text: 'SÍNTESIS: ¿Qué eje temático une a la neuroplasticidad con la teoría de la materia oscura?', opts: ['Ambos son descubrimientos médicos.', 'Ambos representan la caída de paradigmas científicos que se consideraban inmutables.', 'Ambos tratan sobre la invisibilidad de la materia.', 'No tienen relación alguna.'], ans: 1, expl: 'Ambos textos narran cómo una "verdad" establecida (cerebro estático / gravedad newtoniana simple) fue derribada por nueva evidencia compleja.' },
                 { id: 'q33', readingId: 'r_darkmatter', text: 'Si se confirmara que la gravedad funciona diferente a gran escala (sin materia oscura), esto implicaría:', opts: ['Que la materia oscura es real.', 'Que las leyes de Newton/Einstein requieren una modificación estructural.', 'Que las galaxias no existen.', 'Que los telescopios están rotos.'], ans: 1, expl: 'Sería una solución alternativa al problema: cambiar la fórmula de la gravedad en vez de añadir masa invisible.' },
@@ -765,5 +772,3 @@
     </script>
 </body>
 </html>
-
-
